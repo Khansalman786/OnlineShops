@@ -1,0 +1,392 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group</title>
+    <meta name="description"
+        content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <!-- CSS here -->
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
+      <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+      <link rel="stylesheet" href="assets/css/slick.css">
+      <link rel="stylesheet" href="assets/css/magnific-popup.css">
+      <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+      <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+      <link rel="stylesheet" href="assets/css/spacing.css">
+      <link rel="stylesheet" href="assets/css/customize.css"> -->
+
+    <link rel="stylesheet" href="assets/css/main-testimonial.css">
+    <link rel="stylesheet" href="assets/css/style-about.css">
+
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <!-- static pages -->
+    <link rel="stylesheet" href="assets/css/static-page.css">
+    <link rel="stylesheet" href="assets/css/certificate.css">
+
+    <script src="Scripts/angular.min.js"></script>
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/indexController.js"></script>
+    <!-- Controllers (Controllers should be loaded last) -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</head>
+
+<body>
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+
+    <!-- header area start -->
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+
+
+    <!-- header area end -->
+    <!-- breadcrumb -->
+
+
+    <section class="breadcrumb__area2 include-bg pt-75 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content p-relative z-index-1 text-center">
+                        <h3 class="breadcrumb__title">Certificates</h3>
+                        <div class="breadcrumb__list">
+                            <span><a href="index.html">Home</a></span>
+                            <span>About Us</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb end -->
+    <!-- 
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"> <i class="far fa-home"></i><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </section> -->
+
+    <section class="pt-30 certificateContainer">
+        <!-- <div class="container">
+            <div class="row justify-content-center">
+
+                <div class="col-md-3  col-12">
+                    <div class="our-team">
+                        <div class="pic position-relative">
+
+                            <a href="assets/images/certificate/cerificate-1-img.jpg"
+                                class="popup-image d-block position-relative">
+
+                                <img src="assets/images/certificate/cerificate-1.png" alt="certificate-1">
+
+                            </a>
+                            <div class="read-more position-absolute top-50 start-50 translate-middle">
+                                <a href="" class="theme-btn btn-style-one bg-yellow"><span class="btn-title">
+                                        Download</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3  col-12">
+                    <div class="our-team">
+                        <div class="pic position-relative">
+                            <a href="assets/images/certificate/certificate-2-img.jpg"
+                                class="popup-image d-block position-relative">
+                                <img src="assets/images/certificate/cerificate-2.png" alt="certificate-2">
+
+                                <div class="read-more position-absolute top-50 start-50 translate-middle">
+                                    <a href="" class="theme-btn btn-style-one bg-yellow"><span class="btn-title">
+                                            Download</span></a>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div> -->
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="form-container">
+                        <h3 class="form-title"><span class="step-number">1</span>Download Certificate Form</h3>
+
+                        <div class="instructions">
+                            <p class="mb-0"><i class="bi bi-info-circle"></i> Please fill out the form below to request
+                                certificate. Fields marked with an asterisk (<span class="text-danger">*</span>)
+                                are required.</p>
+                        </div>
+
+                        <form id="certificateForm">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="fullName" class="form-label required-field">Full Name</label>
+                                        <input type="text" class="form-control" id="fullName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label required-field">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="company" class="form-label">Company Name</label>
+                                        <input type="text" class="form-control" id="company">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="certificateType" class="form-label required-field">Certificate
+                                            Type</label>
+                                        <select class="form-select py-3" id="certificateType" required>
+                                            <option value="" selected disabled>Select certificate type</option>
+                                            <option value="completion">Course Completion</option>
+                                            <option value="participation">Participation</option>
+                                            <option value="achievement">Achievement</option>
+                                            <option value="employment">Employment Verification</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="purpose" class="form-label">Your Message</label>
+                                        <textarea class="form-control" id="purpose" rows="3"
+                                            placeholder="Enter Your Message"></textarea>
+                                    </div>
+                                    <!-- <div class="mb-3">
+                                        <label for="date" class="form-label">Certificate Issue Date</label>
+                                        <input type="date" class="form-control py-3" id="date">
+                                    </div> -->
+                                </div>
+                            </div>
+
+
+
+                            <!-- <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="terms" required>
+                                <label class="form-check-label" for="terms">I hereby declare that the information
+                                    provided is true and correct</label>
+                            </div> -->
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                <!-- <button type="reset" class="btn btn-secondary me-md-2">Reset Form</button> -->
+                                <a type="button" class="theme-btn btn-style-one bg-yellow"><span class="btn-title"><i
+                                            class="fas fa-paper-plane me-2"></i>Submit</span></a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- <div class="form-container">
+                        <h3 class="form-title"><span class="step-number">2</span>What Happens Next?</h3>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-envelope-check fs-1 text-primary mb-3"></i>
+                                        <h5>Request Received</h5>
+                                        <p class="card-text">You'll receive a confirmation email with your request
+                                            details.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                                        <h5>Processing</h5>
+                                        <p class="card-text">Our team will verify your information and process your
+                                            request.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-file-earmark-arrow-down fs-1 text-primary mb-3"></i>
+                                        <h5>Download Ready</h5>
+                                        <p class="card-text">Once approved, you'll receive a secure link to download
+                                            your certificate.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- footer area start -->
+
+    <div id="footer-top"></div>
+
+    <!-- footer area end -->
+
+
+
+    <!-- JS here -->
+
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <!-- <script src="assets/js/magnific-popup.js"></script> -->
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+    <!-- <script>
+        $(document).ready(function () {
+            $('.popup-image').magnificPopup({
+                type: 'image',
+                gallery: {
+                    enabled: true  // For multiple images navigation
+                }
+            });
+        });
+    </script> -->
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleButton = document.querySelector('.tp-checkout-login-form-reveal-btn');
+            const formContainer = document.getElementById('tpReturnCustomerLoginForm');
+
+            // Pehle form ko hide karne ke liye CSS set karo
+            formContainer.style.opacity = "0";
+            formContainer.style.display = "none";
+            formContainer.style.transition = "opacity 0.4s ease-in-out"; // Smooth fade effect
+
+            toggleButton.addEventListener("click", function () {
+                if (formContainer.style.display === "none") {
+                    formContainer.style.display = "block"; // Pehle display block karo
+                    setTimeout(() => {
+                        formContainer.style.opacity = "1"; // Phir opacity badhao for fade-in effect
+                    }, 10); // Chhota delay rakha hai taaki smooth lage
+                } else {
+                    formContainer.style.opacity = "0"; // Pehle opacity 0 karo for fade-out effect
+                    setTimeout(() => {
+                        formContainer.style.display = "none"; // Phir form hide karo
+                    }, 400); // Ye transition ke duration jitna hi hona chahiye
+                }
+            });
+        });
+
+    </script>
+    <!---Mega menu end-->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const couponRevealBtn = document.querySelector(".tp-checkout-coupon-form-reveal-btn");
+            const couponForm = document.getElementById("tpCheckoutCouponForm");
+            const couponInput = couponForm.querySelector("input");
+            const couponSubmitBtn = couponForm.querySelector("button");
+
+            // Initially hide the coupon form
+            couponForm.style.display = "none";
+
+            // Toggle coupon form visibility on button click
+            couponRevealBtn.addEventListener("click", function () {
+                if (couponForm.style.display === "none") {
+                    couponForm.style.display = "block";
+                } else {
+                    couponForm.style.display = "none";
+                }
+            });
+
+            // Handle coupon form submission
+            couponForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const couponCode = couponInput.value.trim();
+
+                if (couponCode === "") {
+                    alert("Please enter a coupon code.");
+                } else {
+                    alert(`Coupon code "${couponCode}" applied successfully!`);
+                    couponInput.value = ""; // Clear input after applying
+                }
+            });
+        });
+
+    </script>
+</body>
+
+
+</html>

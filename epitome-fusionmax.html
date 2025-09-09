@@ -1,0 +1,2456 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon" ng-controller="ProductController">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group - Impression Materials</title>
+    <meta name="description"
+          content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="Scripts/angular.js"></script>
+
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+
+    <!-- Controllers (Controllers should be loaded last) -->
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/ProductController.js"></script>
+    <!--<script src="angular_script/Controller/RegisterController.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <!-- CSS here -->
+    <!--<link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+    <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+    <link rel="stylesheet" href="assets/css/spacing.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/customize.css">
+    <link rel="stylesheet" href="assets/css/inner-main.css">
+    <link rel="stylesheet" href="assets/css/price-range.css">-->
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+    <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+    <link rel="stylesheet" href="assets/css/spacing.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/customize.css">
+    <link rel="stylesheet" href="assets/css/inner-main.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+
+
+    <style>
+        .accordion-item {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .accordion-header {
+            font-weight: bold;
+            padding: 1rem;
+            cursor: pointer;
+            background-color: #f7f7f7;
+            position: relative; /* Needed for positioning the arrow */
+        }
+
+        .accordion-content {
+            /* This is correct - no display:none */
+            padding: 1rem;
+        }
+
+        /* --- NEW CSS FOR THE ARROW --- */
+        .accordion-header::after {
+            content: '▼'; /* You can also use a Font Awesome icon here */
+            font-size: 0.8em;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .accordion-header.active::after {
+            transform: translateY(-50%) rotate(180deg); /* Flip the arrow when active */
+        }
+    </style>
+
+
+    <link rel="stylesheet" href="assets/css/price-range.css">
+    <style>
+        .tp-product-review-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+
+            .tp-product-review-item:hover {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            }
+
+        .tp-product-review-rating i {
+            font-size: 1rem;
+        }
+
+        .tp-product-review-title {
+            margin-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .admin-reply-section {
+            border-left: 3px solid #ea232e;
+        }
+
+        .tp-product-review-avater-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .tp-product-review-content {
+            line-height: 1.5;
+        }
+
+        .tp-product-price-2.new-price {
+            color: #525252;
+            font-weight: 700;
+            font-size: 19px !important;
+        }
+
+        .tp-product-title-2 {
+            font-weight: 700;
+            font-size: 14px !;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+    </style>
+
+
+<style>
+        /* MAIN IMAGE SWIPER */
+        .myMainImageSwiper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 15px !important;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+            .myMainImageSwiper .swiper-slide {
+                background-color: #fff;
+            }
+
+                .myMainImageSwiper .swiper-slide img {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    border: 1px solid #dedede;
+                    border-radius: 15px;
+                }
+
+        /* THUMBNAIL SWIPER */
+        .myThumbnailSwiper {
+            position: relative;
+            padding: 0 30px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+            .myThumbnailSwiper .swiper-wrapper {
+                display: flex;
+            }
+
+            .myThumbnailSwiper .swiper-slide {
+                flex-shrink: 0;
+                width: auto;
+            }
+
+            .myThumbnailSwiper button {
+                border: 2px solid #dedede;
+                border-radius: 6px;
+                background: none;
+                cursor: pointer;
+                padding: 5px;
+                display: block;
+                margin: 0px 5px 0px 0px;
+            }
+
+                .myThumbnailSwiper button.active {
+                    border-color: #e9262d;
+                }
+
+            /* THUMBNAIL ARROWS */
+            .myThumbnailSwiper .swiper-button-next,
+            .myThumbnailSwiper .swiper-button-prev {
+                color: #333;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 25px;
+                height: 25px;
+            }
+
+            .myThumbnailSwiper .swiper-button-prev {
+                left: 0;
+            }
+
+            .myThumbnailSwiper .swiper-button-next {
+                right: 0;
+            }
+
+                .myThumbnailSwiper .swiper-button-next::after,
+                .myThumbnailSwiper .swiper-button-prev::after {
+                    font-size: 22px;
+                    font-weight: 900;
+                }
+
+
+
+
+
+        /* Quantity selector styles */
+        .qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #dcdcdc;
+            /* border-radius: 999px; */
+            overflow: hidden;
+            height: 44px;
+            background: #fff;
+            margin:0px;
+        }
+
+        .qty__btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+            .qty__btn:focus-visible,
+            .qty__input:focus-visible {
+                outline: 2px solid #4c9ffe;
+                outline-offset: 2px;
+            }
+
+            .qty__btn:hover {
+                background: #f6f6f6;
+            }
+
+        .qty__input {
+            width: 64px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            height: 100%;
+            padding: 0 6px;
+            -moz-appearance: textfield;
+        }
+
+            .qty__input::-webkit-outer-spin-button,
+            .qty__input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+        /* Disabled state */
+        .qty.is-disabled,
+        .qty.is-disabled * {
+            cursor: not-allowed !important;
+        }
+
+        .qty.is-disabled {
+            opacity: 0.6;
+        }
+    </style>
+
+
+    <style>
+        .accordion-item {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .accordion-header {
+            font-weight: 400;
+            padding: 1rem;
+            cursor: pointer;
+            background-color: #f7f7f7;
+            position: relative; /* Needed for positioning the arrow */
+        }
+
+        .accordion-content {
+            /* This is correct - no display:none */
+            padding: 1rem;
+        }
+
+        /* --- NEW CSS FOR THE ARROW --- */
+        .accordion-header::after {
+            content: '▼'; /* You can also use a Font Awesome icon here */
+            font-size: 0.8em;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .accordion-header.active::after {
+            transform: translateY(-50%) rotate(180deg); /* Flip the arrow when active */
+        }
+    </style>
+
+
+</head>
+
+<body ng-init="init()">
+
+
+
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                        stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+    <!-- back to top start -->
+    <div class="back-to-top-wrapper">
+        <button id="back_to_top" type="button" class="back-to-top-btn">
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 6L6 1L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+    <!-- back to top end -->
+    <!-- offcanvas area start -->
+    <div class="offcanvas__area offcanvas__style-darkRed">
+        <div class="offcanvas__wrapper">
+            <div class="offcanvas__close">
+                <button class="offcanvas__close-btn offcanvas-close-btn">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round" />
+                        <path d="M1 1L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="offcanvas__content">
+                <div class="offcanvas__top mb-70 d-flex justify-content-between align-items-center">
+                    <div class="offcanvas__logo logo">
+                        <a href="index.html">
+                            <img src="assets/images/brulon-logo.png" alt="logo">
+                        </a>
+                    </div>
+                </div>
+                <!-- <div class="offcanvas__category pb-40">
+                   <button class="tp-offcanvas-category-toggle">
+                      <i class="fa-solid fa-bars"></i>
+                      All Categories
+                   </button>
+                   <div class="tp-category-mobile-menu">
+
+                   </div>
+                </div> -->
+                <div class="tp-main-menu-mobile fix mb-40"></div>
+
+                <!-- <div class="offcanvas__contact align-items-center d-none">
+                   <div class="offcanvas__contact-icon mr-20">
+                      <span>
+                         <img src="assets/img/icon/contact.png" alt="">
+                      </span>
+                   </div>
+                   <div class="offcanvas__contact-content">
+                      <h3 class="offcanvas__contact-title">
+                         <a href="tel:098-852-987">004524865</a>
+                      </h3>
+                   </div>
+                </div>
+                <div class="offcanvas__btn">
+                   <a href="contact.html" class="tp-btn-2 tp-btn-border-2">Contact Us</a>
+                </div> -->
+            </div>
+            <!-- <div class="offcanvas__bottom">
+               <div class="offcanvas__footer d-flex align-items-center justify-content-between">
+                  <div class="offcanvas__currency-wrapper currency">
+                     <span class="offcanvas__currency-selected-currency tp-currency-toggle" id="tp-offcanvas-currency-toggle">Currency : USD</span>
+                     <ul class="offcanvas__currency-list tp-currency-list">
+                        <li>USD</li>
+                        <li>ERU</li>
+                        <li>BDT </li>
+                        <li>INR</li>
+                     </ul>
+                  </div>
+                  <div class="offcanvas__select language">
+                     <div class="offcanvas__lang d-flex align-items-center justify-content-md-end">
+                        <div class="offcanvas__lang-img mr-15">
+                           <img src="assets/img/icon/language-flag.png" alt="">
+                        </div>
+                        <div class="offcanvas__lang-wrapper">
+                           <span class="offcanvas__lang-selected-lang tp-lang-toggle" id="tp-offcanvas-lang-toggle">English</span>
+                           <ul class="offcanvas__lang-list tp-lang-list">
+                              <li>Spanish</li>
+                              <li>Portugese</li>
+                              <li>American</li>
+                              <li>Canada</li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div> -->
+        </div>
+    </div>
+    <div class="body-overlay"></div>
+    <!-- offcanvas area end -->
+    <!-- Bottom mobile menu area start -->
+    <div id="tp-bottom-menu-sticky" class="tp-mobile-menu d-lg-none">
+        <div class="container">
+            <div class="row row-cols-4">
+                <!-- <div class="col">
+                   <div class="tp-mobile-item text-center">
+                      <a href="shop.html" class="tp-mobile-item-btn">
+                         <i class="flaticon-store"></i>
+                         <span>Store</span>
+                      </a>
+                   </div>
+                </div> -->
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <button class="tp-mobile-item-btn tp-search-open-btn">
+                            <i class="flaticon-search-1"></i>
+                            <span>Search</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <a href="#" class="tp-mobile-item-btn">
+                            <i class="flaticon-love"></i>
+                            <span>Wishlist</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <a href="#" class="tp-mobile-item-btn">
+                            <i class="flaticon-user"></i>
+                            <span>Account</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <button class="tp-mobile-item-btn tp-offcanvas-open-btn">
+                            <i class="flaticon-menu-1"></i>
+                            <span>Menu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bottom mobile menu area end -->
+    <!-- search area start -->
+    <section class="tp-search-area tp-search-style-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="tp-search-form">
+                        <div class="tp-search-close text-center mb-20">
+                            <button class="tp-search-close-btn tp-search-close-btn"></button>
+                        </div>
+                        <form action="#">
+                            <div class="tp-search-input mb-10">
+                                <input type="text" placeholder="Search...">
+                                <button type="submit"><i class="flaticon-search-1"></i></button>
+                            </div>
+                            <!-- <div class="tp-search-category">
+                               <span>Search by : </span>
+                               <a href="#">Men, </a>
+                               <a href="#">Women, </a>
+                               <a href="#">Children, </a>
+                               <a href="#">Shirt, </a>
+                               <a href="#">Demin</a>
+                            </div> -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- search area end -->
+    <!-- cart mini area start -->
+    <div class="cartmini__area cartmini__style-darkRed">
+        <div class="cartmini__wrapper d-flex justify-content-between flex-column">
+            <div class="cartmini__top-wrapper">
+                <div class="cartmini__top p-relative">
+                    <div class="cartmini__top-title">
+                        <h4>My Cart</h4>
+                    </div>
+                    <div class="cartmini__close">
+                        <button type="button" class="cartmini__close-btn cartmini-close-btn">
+                            <i class="fal fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- <div class="cartmini__shipping">
+                  <p> Free Shipping for all orders over <span>$60</span></p>
+                  <div class="progress">
+                     <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" data-width="70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                   </div>
+                 </div> -->
+                <div class="cartmini__widget">
+                    <div class="cartmini__widget-item">
+                        <div class="cartmini__thumb">
+                            <a href="#">
+                                <img src="assets/images/favourites/1.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="cartmini__content">
+                            <h5 class="cartmini__title"><a href="#">Epitome ZincoCem X</a></h5>
+                            <div class="cartmini__price-wrapper">
+                                <span class="cartmini__price"><i class="fa-regular fa-inr"></i> 2,500</span>
+                                <span class="cartmini__quantity">x2</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cartmini__del"><i class="fa-regular fa-xmark"></i></a>
+                    </div>
+
+                    <div class="cartmini__widget-item">
+                        <div class="cartmini__thumb">
+                            <a href="#">
+                                <img src="assets/images/favourites/2.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="cartmini__content">
+                            <h5 class="cartmini__title"><a href="#">Pro GelMak</a></h5>
+                            <div class="cartmini__price-wrapper">
+                                <span class="cartmini__price"><i class="fa-regular fa-inr"></i> 2,500</span>
+                                <span class="cartmini__quantity">x1</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cartmini__del"><i class="fa-regular fa-xmark"></i></a>
+                    </div>
+
+
+                </div>
+                <!-- for wp -->
+                <!-- if no item in cart -->
+                <div class="cartmini__empty text-center d-none">
+                    <img src="assets/img/product/cartmini/empty-cart.png" alt="">
+                    <p>Your Cart is empty</p>
+                    <a href="#" class="tp-btn">Go to Shop</a>
+                </div>
+            </div>
+            <div class="cartmini__checkout">
+                <div class="cartmini__checkout-title mb-30">
+                    <h4>Subtotal:</h4>
+                    <span><i class="fa-regular fa-inr"></i> 7,500</span>
+                </div>
+                <div class="cartmini__checkout-btn">
+                    <a href="#" class="tp-btn mb-10 w-100"> view cart</a>
+                    <a href="#" class="tp-btn tp-btn-border w-100"> checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- cart mini area end -->
+    <!-- header area start -->
+    <!--<header>
+        <div class="tp-header-area tp-header-style-darkRed tp-header-height">-->
+    <!-- header bottom start -->
+    <!--<div id="header-sticky" class="tp-header-bottom-2 tp-header-sticky">
+        <div class="container">
+            <div class="tp-mega-menu-wrapper p-relative">
+                <div class="row align-items-center">
+                    <div class="col-xl-2 col-lg-2 col-md-2 col-sm-2 col-10">
+                        <div class="logo">
+                            <a href="index.html">
+                                <img src="assets/images/brulon-logo.png" alt="logo">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-10 col-lg-10 col-md-10 col-sm-10 col-2">
+                        <div class="row justify-content-md-end">-->
+    <!----Search and cart icon start-->
+    <!--<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-6">
+        <div class="tp-header-bottom-right d-flex align-items-center justify-content-end pl-30">
+            <div class="tp-header-search-2 d-none d-sm-block">
+                <form action="#">
+                    <input type="text" placeholder="Search...">
+                    <button type="submit">
+                        <i class="fa-regular fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="tp-header-action d-flex align-items-center ml-30">
+                <div class="tp-header-action-item d-none d-lg-block">
+                    <a href="tel:" class="tp-header-action-btn">
+                        <i class="fa-regular fa-phone"></i>
+                    </a>
+                </div>
+
+                <div class="tp-header-action-item">
+                    <button class="tp-header-action-btn cartmini-open-btn">
+                        <i class="fa-regular fa-shopping-bag"></i>
+                        <span class="tp-header-action-badge">13</span>
+                    </button>
+                </div>
+
+
+                <div class="tp-header-action-item d-none d-lg-block">
+                    <a href="#" class="tp-header-action-btn">-->
+    <!-- <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <path fill-rule="evenodd" clip-rule="evenodd" d="M11.239 18.8538C13.4096 17.5179 15.4289 15.9456 17.2607 14.1652C18.5486 12.8829 19.529 11.3198 20.1269 9.59539C21.2029 6.25031 19.9461 2.42083 16.4289 1.28752C14.5804 0.692435 12.5616 1.03255 11.0039 2.20148C9.44567 1.03398 7.42754 0.693978 5.57894 1.28752C2.06175 2.42083 0.795919 6.25031 1.87187 9.59539C2.46978 11.3198 3.45021 12.8829 4.73806 14.1652C6.56988 15.9456 8.58917 17.5179 10.7598 18.8538L10.9949 19L11.239 18.8538Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+       <path d="M7.26062 5.05302C6.19531 5.39332 5.43839 6.34973 5.3438 7.47501" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>  -->
+    <!--<i class="fa-regular fa-user-circle"></i>
+
+        </a>
+    </div>-->
+    <!----Toggle menu icon start-->
+    <!--<div class="tp-header-action-item tp-header-hamburger mr-20 d-xl-none">
+        <button type="button" class="tp-offcanvas-open-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="16"
+                 viewBox="0 0 30 16">
+                <rect x="10" width="20" height="2" fill="currentColor" />
+                <rect x="5" y="7" width="25" height="2"
+                      fill="currentColor" />
+                <rect x="10" y="14" width="20" height="2"
+                      fill="currentColor" />
+            </svg>
+        </button>
+    </div>-->
+    <!----Toggle menu icon end-->
+    <!--</div>
+        </div>
+    </div>-->
+    <!----Search and cart icon end-->
+    <!----Desktop Menu start-->
+    <!--<div class="col-xl-12 d-none d-xl-block">-->
+    <!----Mega menu start-->
+    <!--<div class="ruby-menu-demo-header">
+
+        <div class="ruby-wrapper">-->
+    <!-- <button class="c-hamburger c-hamburger--htx visible-xs">
+    <span>toggle menu</span>
+    </button> -->
+    <!--<ul class="ruby-menu">
+
+        <li class=""><a href="index.html">Home</a></li>
+
+
+        <li class="ruby-active-menu-item ruby-menu-mega-blog">
+            <a href="#">Clinical Solution</a>
+            <div style="height: 269.359px;" class="">
+                <ul class="ruby-menu-mega-blog-nav Clinical-2">
+                    <i class="fa-solid fa-caret-up fa-caret-up1"></i>
+                    <li class="ruby-active-menu-item">
+                        <a href="#">
+                            Impression
+                            Material
+                        </a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/impression-materials/PRELIMINARY-IMPRESSION-MATERIAL.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Preliminary Impression
+                                            Material
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/no-image.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Precision Impression
+                                            Material
+                                        </a>
+                                    </h4>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a href="#">Preventive Care</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/preventive-care/desensitizer.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Desensitizer</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/preventive-care/tissue-management.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Tissue Management</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/preventive-care/Finishing-Polishing-Materials.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Finishing & Polishing
+                                            Materials
+                                        </a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/preventive-care/Tooth-Whitening-System.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Tooth Whitening
+                                            System
+                                        </a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                    <li>
+                        <a href="#">Restorative Materials Care</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/restorative-materials-care/Temporary-Materials.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Temporary Materials</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/restorative-materials-care/composites.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Composites</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/no-image.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Dual Cure Compisites</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/restorative-materials-care/cements-liner.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Cements & Liners</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/restorative-materials-care/Bonding-Adhesives-Etchants.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Bonding Adhesives &
+                                            Etchants
+                                        </a>
+                                    </h4>
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                    <li>
+                        <a href="#">Orthodontics</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/no-image.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Compisites, Adhesive &
+                                            Prime
+                                        </a>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    </li>
+
+                    <li>
+                        <a href="#">Endodontics</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/endodontics/Root-Canal-Filling-Material.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Root Canal Filling
+                                            Material
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/endodontics/Cleaning-Preparation.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Cleaning &
+                                            Preparation
+                                        </a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                </ul>
+            </div>
+        </li>
+
+
+
+
+        <li class="ruby-menu-mega-blog   ">
+            <a href="#">Laboratory Solution</a>
+            <div style="height: 263px;" class=" lb-solution">
+                <ul class="ruby-menu-mega-blog-nav Laboratory-2 ">
+                    <i class="fa-solid fa-caret-up fa-caret-up1"></i>
+
+                    <li class="ruby-active-menu-item">
+                        <a href="#">
+                            Artificial
+                            Teeth
+                        </a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/artificial-teeth/Premium-Teeth.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Premium Teeth</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/artificial-teeth/Classic-Acrylic-Teeth.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Classic Acrylic
+                                            Teeth
+                                        </a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/artificial-teeth/Standard-Acrylic-Teeth.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">
+                                            Standard Acrylic
+                                            Teeth
+                                        </a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                    <li>
+                        <a href="#">Denture Base Materials</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/denture-base-materials/Dravlon-Heat-Cure.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Dravlon Heat Cure</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/denture-base-materials/Dravlon-Cold-Cure.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Dravlon Cold Cure</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/denture-base-materials/aquaseal.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Aquaseal</a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                    <li>
+                        <a href="#">C & B Materials</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/c-b-materials/Zavlon-Heat-Cure.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Zavlon Heat Cure</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/c-b-materials/Zavlon-Cold-Cure.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Zavlon Cold Cure</a>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+                        <a href="#">Wax</a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/wax/Green-Sticks.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Green Sticks</a>
+                                    </h4>
+                                </div>
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/wax/Modelling-Wax.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Modelling Wax</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/wax/Shellac-Base-Plate.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Shellac Base Plate</a>
+                                    </h4>
+                                </div>
+
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/no-image.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Carving Wax</a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+                        <a href="#">Devices & Equipments </a>
+                        <div class="ruby-grid ruby-grid-lined"
+                             style="height: 264.359px;">
+                            <div class="ruby-row  ">
+                                <div class="ruby-col-3 text-center product-card">
+                                    <img src="assets/images/menu-product-thumb/devices/bio-disk-temp.png">
+                                    <h4 class="ruby-c-title ruby-margin-10">
+                                        <a href="#">Capsule Dispenser</a>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                </ul>
+            </div>
+        </li>-->
+    <!-- <li><a href="#" class="menu-clg">Laboratory Solution</a></li> -->
+    <!-- <li><a href="#" class="menu-clg">Laboratory Solution</a>
+    <ul class="laboratory">
+    <i class="fa-solid fa-caret-up fa-caret-up1 "></i>
+    <li><a href="#">2nd Level #1</a></li>
+    <li><a href="#">2nd Level #2</a></li>
+
+    <li><a href="#">2nd Level #5</a></li>
+    </ul>
+    <span class="ruby-dropdown-toggle"></span>
+    </li>      -->
+    <!--<li>
+                    <a href="#" class="menu-clg">Company</a>
+                    <ul class="laboratory company-2">
+                        <i class="fa-solid fa-caret-up fa-caret-up1"></i>
+                        <li><a href="#">About Brulon Group</a></li>
+                        <li><a href="#">CEO’s Message</a></li>
+                        <li><a href="#">Our Vision</a></li>
+                        <li><a href="#">Our History</a></li>
+                        <li><a href="#">Our Leadership</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Certificates</a></li>
+
+
+
+
+                    </ul>
+                    <span class="ruby-dropdown-toggle"></span>
+                </li>
+
+                <li>
+                    <a href="#" class="menu-clg">Downloads</a>
+                    <ul class="laboratory download-2">
+                        <i class="fa-solid fa-caret-up fa-caret-up1 "></i>
+                        <li><a href="#">IFU</a></li>
+                        <li><a href="#">MSDS</a></li>
+                        <li><a href="#">Order Forms</a></li>
+                        <li><a href="#">Certificates</a></li>
+                        <li><a href="#">Products Images</a></li>
+                    </ul>
+                    <span class="ruby-dropdown-toggle"></span>
+                </li>
+
+
+                <li>
+                    <a href="#" class="menu-clg">Insights</a>
+                    <ul class="laboratory Insights-2">
+                        <i class="fa-solid fa-caret-up fa-caret-up1"></i>
+                        <li><a href="#">News and Events</a></li>
+                        <li><a href="#">Blogs</a></li>
+                    </ul>
+                    <span class="ruby-dropdown-toggle"></span>
+                </li>
+
+                <li><a href="#" class="menu-clg">Social</a></li>
+
+                <li><a href="#" class="menu-clg">Track Order</a></li>
+
+                <li><a href="#" class="menu-clg">Contact</a></li>
+
+            </ul>
+        </div>
+
+    </div>-->
+    <!----Mega menu end-->
+    <!----Desktop Menu end-->
+    <!---Mobile Menu start-->
+    <!--<div class="main-menu menu-style-2 d-none">
+        <nav class="tp-main-menu-content">
+            <ul>
+                <li class="has-mega-menu"><a href="index.html">Home</a></li>
+
+                <li class="has-dropdown has-mega-menu ">
+                    <a href="#">Clinical Solution</a>
+                    <ul class="tp-submenu tp-mega-menu mega-menu-style-2 Clinical-2">
+                        <li class="has-dropdown">
+                            <a href="#" class="mega-menu-title">
+                                Impression
+                                Materials
+                            </a>
+                            <ul class="tp-submenu">
+                                <li>
+                                    <a href="#">Preliminary Impression Material</a>
+                                </li>
+                                <li>
+                                    <a href="#">Precision Impression Material</a>
+                                </li>
+                            </ul>
+                        <li class="has-dropdown">
+                            <a href="#">Preventive & Care</a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Desensitizer</a></li>
+                                <li><a href="#"> Tissue Management</a></li>
+                                <li>
+                                    <a href="#">Finishing & Polishing Materials</a>
+                                </li>
+                                <li><a href="#">Tooth Whitening System</a></li>
+                            </ul>
+
+
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">
+                                Restorative
+                                Materials
+                            </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Temporary Materials</a></li>
+                                <li><a href="#"> Composites</a></li>
+                                <li><a href="#">Dual Cure Composites</a></li>
+                                <li><a href="#">Cements & Liners</a></li>
+                                <li>
+                                    <a href="#">Bonding Adhesives & Etchants</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">Orthodontics </a>
+                            <ul class="tp-submenu">
+                                <li>
+                                    <a href="#">Composite, Adhesive & Primer</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">Endodontics </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Root Canal Filling Material</a></li>
+                                <li><a href="#">Cleaning & Preparation</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </li>
+
+
+
+                <li class="has-dropdown has-mega-menu ">
+                    <a href="#">Laboratory Solution</a>
+                    <ul class="tp-submenu tp-mega-menu mega-menu-style-2">
+                        <li class="has-dropdown">
+                            <a href="#">Artificial Teeth </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Premium Teeth</a></li>
+                                <li><a href="#">Classic Acrylic Teeth</a></li>
+                                <li><a href="#">Standard Acrylic Teeth</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">
+                                Denture Base Materials
+                            </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Dravlon Heat Cure</a></li>
+                                <li><a href="#">DRAVLON COLD CURE</a></li>
+                                <li><a href="#">AQUASEAL</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">C&B Materials </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Zavlon Heat Cure </a></li>
+                                <li><a href="#">Zavlon Cold Cure</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">Wax </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Green Sticks </a></li>
+
+                                <li><a href="#">Modeling Wax</a></li>
+
+                                <li><a href="#">Shellac Base Plate </a></li>
+
+                                <li><a href="#">Carving Wax</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="has-dropdown">
+                            <a href="#">
+                                Devices & Equipments
+                            </a>
+                            <ul class="tp-submenu">
+                                <li><a href="#">Capsule Dispenser</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </li>
+
+
+                <li class="has-dropdown">
+                    <a href="#" class="mega-menu-title">Company</a>
+                    <ul class="tp-submenu  ">
+                        <li><a href="#">About Brulon Group</a></li>
+                        <li><a href="#"> CEO’s Message</a></li>
+                        <li><a href="#">Our Vision</a></li>
+                        <li><a href="#">Our History</a></li>
+                        <li><a href="#">Our Leadership</a> </li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Certificates</a></li>
+
+                    </ul>
+                </li>
+
+                <li class="has-dropdown">
+                    <a href="#" class="mega-menu-title">Downloads</a>
+                    <ul class="tp-submenu">
+                        <li><a href="#"> IFU</a></li>
+                        <li><a href="#"> MSDS</a></li>
+                        <li><a href="#"> Order Forms</a></li>
+                        <li><a href="#"> Certificates</a></li>
+                        <li><a href="#"> Products Images</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#" class="mega-menu-title">Insights</a>
+                    <ul class="tp-submenu">
+                        <li><a href="#"> News and Events</a></li>
+                        <li><a href="#"> Blogs</a></li>
+                    </ul>
+                </li>
+
+                <li class="">
+                    <a href="#" class="mega-menu-title">Social</a>
+                </li>
+
+                <li class="">
+                    <a href="#" class="mega-menu-title">Contact</a>
+                </li>
+
+            </ul>
+            </li>
+            </ul>
+        </nav>
+    </div>-->
+    <!---Mobile Menu end-->
+    <!--</div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </header>-->
+    <!-- header area end -->
+    <!-- header area start -->
+    <!--<div ng-controller="HeaderController" ng-init="init()" ng-include="'include/header.html'" id="header-top"></div>-->
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+    <!-- header area end -->
+    <main>
+
+        <!-- slider area start -->
+        <!-- <section class="tp-clinical-banner-area p-relative z-index-1">
+           <div class="container-fluid">
+           <div class="row">
+               <div class="col-xl-12">
+                  <div class="tp-clinical-banner-thumb w-img">
+                     <img src="assets/images/banners/impression-materials1-product.jpg" alt="">
+                  </div>
+               </div>
+            </div>
+           </div>
+        </section> -->
+        <!-- slider area end -->
+        <!-- breadcrumb area start -->
+        <section class="breadcrumb__area include-bg pt-20 pb-20">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="breadcrumb__content p-relative z-index-1">
+                            <!--<h3 class="breadcrumb__title" ng-bind="breadcrumb.productName || 'Loading...'"></h3>-->
+
+                            <div class="breadcrumb__list">
+                                <span><a href="index.html">Home</a></span>
+
+                                <!-- Dynamic Category Link -->
+                                <!-- Use ng-if to only show link if categoryId exists -->
+                                <span ng-if="breadcrumb.categoryId">
+                                    <a ng-href="impression-materials-products.html?categoryId={{breadcrumb.categoryId}}"
+                                       ng-bind="getCategoryNameById(breadcrumb.categoryId) || 'Loading...'">
+                                        <!-- Shows ID briefly or 'Loading...' until name resolves -->
+                                    </a>
+                                </span>
+                                <!-- Fallback if no category ID -->
+                                <span ng-if="!breadcrumb.categoryId && breadcrumb.productName !== 'Loading...'">
+                                    <span>Category Error</span> <!-- Or some other indicator -->
+                                </span>
+
+
+                                <!-- Dynamic SubCategory Link (conditional) -->
+                                <!-- Only show if subCategoryId exists AND the name lookup is successful -->
+                                <span ng-if="breadcrumb.subCategoryId && getSubCategoryNameById(breadcrumb.categoryId, breadcrumb.subCategoryId)">
+                                    <a ng-href="impression-materials-products.html?categoryId={{breadcrumb.categoryId}}&subCategoryId={{breadcrumb.subCategoryId}}"
+                                       ng-bind="getSubCategoryNameById(breadcrumb.categoryId, breadcrumb.subCategoryId)">
+                                    </a>
+                                </span>
+
+                                <!-- Current Product Name (not a link) -->
+                                <span ng-bind="breadcrumb.productName || 'Loading...'"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- breadcrumb area end -->
+        <!-- product details area start -->
+
+        <section class="tp-product-details-area" ng-repeat="data in ProductList">
+            <div class="tp-product-details-top pb-60">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-xl-6 col-lg-6">
+
+                            <!--<div class="tp-product-details-thumb-wrapper tp-tab d-sm-flex" ng-if="ProductList.length > 0">
+    <nav>
+        <div class="nav nav-tabs flex-sm-column" id="productDetailsNavThumb" role="tablist">-->
+                            <!-- Main/large image first -->
+                            <!--<button class="nav-link active" ng-click="setMainImage(ProductList[0].ProductLargimage)">
+        <img ng-src="http://localhost:44336/Content/Images/{{ProductList[0].ProductLargimage}}" alt="">
+    </button>-->
+                            <!-- Small images -->
+                            <!--<button class="nav-link" ng-repeat="image in getSmallImagesArray() track by $index"
+                        ng-click="setMainImage(image)">
+                    <img ng-src="http://localhost:44336/Content/Images/{{image}}" alt="">
+                </button>
+            </div>
+        </nav>
+        <div class="tab-content m-img" id="productDetailsNavContent">
+            <div class="tp-product-details-nav-main-thumb">
+                <img id="mainProductImage" ng-src="http://localhost:44336/Content/Images/{{mainImage}}" alt="Product Image">
+            </div>
+        </div>
+    </div>-->
+
+                            <div class="tp-product-details-thumb-wrapper tp-tab" ng-if="ProductList.length > 0">
+
+                                <!-- MAIN IMAGE SWIPER -->
+                                <div class="tab-content m-img mb-3 swiper myMainImageSwiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide" ng-repeat="img in [ProductList[0].ProductLargimage].concat(getSmallImagesArray()) track by $index">
+                                            <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ img }}"
+                                                 alt="Product Image"
+                                                 onerror="this.src='/assets/no-image.png'">
+                                        </div>
+                                    </div>
+                                    <div class="swiper-button-next"></div>
+                                    <div class="swiper-button-prev"></div>
+
+                                    <div class="swiper-pagination"></div>
+                                </div>
+
+                                <!-- THUMBNAIL SWIPER -->
+                                <div class="myThumbnailSwiper swiper">
+                                    <div class="swiper-wrapper">
+                                        <!-- First Thumbnail -->
+                                        <div class="swiper-slide">
+                                            <button ng-class="{'active': mainImage === ProductList[0].ProductLargimage}"
+                                                    ng-click="updateSwiper(ProductList[0].ProductLargimage, 0)">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ ProductList[0].ProductLargimage }}"
+                                                     alt="Thumbnail" style="width:60px; height:80px;"
+                                                     onerror="this.src='/assets/no-image.png'">
+                                            </button>
+                                        </div>
+                                        <!-- Other Thumbnails -->
+                                        <div class="swiper-slide" ng-repeat="image in getSmallImagesArray() track by $index">
+                                            <button ng-class="{'active': mainImage === image}"
+                                                    ng-click="updateSwiper(image, $index + 1)">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ image }}"
+                                                     alt="Thumbnail" style="width:60px; height:80px;"
+                                                     onerror="this.src='/assets/no-image.png'">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!--<div class="swiper-button-next thumb-next"></div>
+            <div class="swiper-button-prev thumb-prev"></div>-->
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <!-- col end -->
+
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="tp-product-details-wrapper">
+                                <div class="row">
+                                    <div class="col-xl-9 col-lg-9">
+                                        <!-- <div class="tp-product-details-category">
+                                            <span>{{data.Productcode}}</span>
+                                        </div> -->
+                                        <div class="tp-product-details-category">
+                                            <span class="product-name">{{data.BrandName}}</span>
+                                        </div>
+                                        <h3 class="tp-product-details-title mt22-2 ">{{data.ProductTitle}}</h3>
+                                        <div class="tp-product-details-category">
+                                            <span>{{data.ProductName}}</span>
+                                        </div>
+                                        <!--<p>Sodium Hypochlorite Solution For Root Canal Irrigation</p>-->
+                                    </div>
+                                    <!-- Share Button Section (Keep this structure) -->
+                                    <div class="col-xl-3 col-lg-3">
+                                        <div class="share-wrapper">
+                                            <!-- This div needs the 'share' class for the JS -->
+                                            <div class="d-flex align-items-center gap-2 share" style="cursor: pointer;">
+                                                <!-- Use Font Awesome Pro icons -->
+                                                <i class="fa-solid fa-share-alt mt-md-2"></i>
+                                                <!-- Example: Use solid icon -->
+                                                <span class="mt-2">Share</span>
+                                            </div>
+                                            <!-- This ul needs the 'social' class for the JS & CSS -->
+                                            <ul class="social">
+                                                <li>
+                                                    <a href="#" target="_blank" title="Facebook">
+                                                    <i class="fa-brands fa-facebook-f facebook"></i>
+                                                    <!-- FA Pro Brand icon -->
+                                                    </a>
+                                                </li>
+                                                
+                                                <li>
+                                                    <a href="#" target="_blank" title="WhatsApp">
+                                                        <!-- Corrected icon and removed potentially confusing 'twitter' class -->
+                                                        <i class="fa-brands fa-whatsapp whatsapp"></i>
+                                                    </a>
+                                                </li>
+
+                                                 <li>
+                                                    <!-- Add an ID here for easy targeting with jQuery -->
+                                                    <a href="#" id="copy-link-action" title="Copy Link">
+                                                        <i class="fa fa-link"></i>
+                                                        <span class="copy-feedback">Copied!</span>
+                                                    </a>
+                                                </li>
+
+                                                <!--<li>
+                                                    <a href="#" target="_blank" title="Twitter">
+                                                        <i class="fa-brands fa-twitter twitter"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" target="_blank" title="LinkedIn">
+                                                        <i class="fa-brands fa-linkedin-in linkedin"></i>
+                                                    </a>
+                                                </li>-->
+                                                <!-- Add other icons as needed using fa-brands or fa-solid/fa-regular -->
+                                                <!-- Example:
+                                                <li><a href="#" target="_blank" title="google"><i class="fa-brands fa-google-plus-g google"></i></a></li>
+                                                -->
+                                            </ul>
+                                            <!-- Optional: Add the close icon if your style.css requires it -->
+                                            <!-- <i class="fa-solid fa-times close-icon"></i> -->
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <!-- price -->
+                                <!--<div class="tp-product-details-price-wrapper mb-20 mt-2">-->
+                                <!-- <span class="tp-product-details-price old-price">$320.00</span> -->
+                                <!--<span class="tp-product-details-price new-price">
+                                        <i class="fa-regular fa-inr"></i>
+                                        {{data.Price}}
+                                    </span>
+                                </div>-->
+                                <div class="tp-product-details-price-wrapper mb-20 mt-2" ng-if="allowed && ProductList[0]">
+
+                                    <!-- Display logic for Type1 products -->
+                                    <div ng-if="ProductList[0].ProductType === 'Type1'">
+                                        <span class="tp-product-details-price new-price mt-2" ng-if="currentDisplayPrice !== null" style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            {{currentDisplayPrice | currency:''}}
+                                        </span>
+                                        <!-- Optional: Show a message or default price if currentDisplayPrice is null but should have a value -->
+                                        <span ng-if="ProductList[0] && currentDisplayPrice === null && availableCapacities.length > 0" style="font-size: 1.5em; color: #777;">
+                                            <!-- Select a capacity to see price -->
+                                        </span>
+                                        <span ng-if="ProductList[0] && currentDisplayPrice === null && availableCapacities.length === 0 && ProductList[0].Price" style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i> <!-- Fallback to general price if no capacities -->
+                                            {{ProductList[0].Price | currency:''}}
+                                        </span>
+                                    </div>
+
+                                    <!-- Display logic for OTHER product types (can include discounts) -->
+                                    <div ng-if="ProductList[0].ProductType !== 'Type1'">
+                                        <!-- ... (your existing discount display logic for non-Type1) ... -->
+                                        <span class="tp-product-details-price old-price"
+                                              ng-if="ProductList[0].DiscountPercent > 0 && (parseFloat(ProductList[0].Price) > parseFloat(ProductList[0].ProductSavePrice))"
+                                              style="text-decoration: line-through; color: #999; font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            {{ProductList[0].Price | currency:''}}
+                                        </span>
+                                        <span class="tp-product-details-price new-price mt-2" style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            <span ng-if="ProductList[0].DiscountPercent > 0">{{ProductList[0].ProductSavePrice | currency:''}}</span>
+                                            <span ng-if="!(ProductList[0].DiscountPercent > 0)">{{ProductList[0].Price | currency:''}}</span>
+                                        </span>
+                                        <span class="tp-product-details-price discount-percent"
+                                              ng-if="ProductList[0].DiscountPercent > 0 && (parseFloat(ProductList[0].Price) > parseFloat(ProductList[0].ProductSavePrice))"
+                                              style="color: #28a745; margin-left: 8px;">
+                                            ({{ProductList[0].DiscountPercent}}% off)
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div ng-switch="ProductList[0].ProductType">
+
+                                    <!-- Bottle Capacity Selection -->
+                                    <!-- Color Selection -->
+                                    <div class="tp-product-details-variation" ng-switch-when="Type2">
+
+                                        <!-- Shade Selection -->
+                                        <div class="tp-product-details-variation-item">
+                                            <h4 class="tp-product-details-variation-title">Select Shade</h4>
+
+                                            <div class="custom-radios">
+                                                <div ng-repeat="(title, color) in getColorOptions()">
+                                                    <input type="radio" id="color-{{$index}}" name="color"
+                                                           ng-model="$parent.selectedColor" ng-value="title"
+                                                           ng-change="selectColor(title, color)">
+
+                                                    <label for="color-{{$index}}">
+                                                        <span ng-style="{'background-color': color}">
+                                                            <img ng-show="selectedColor === title"
+                                                                 src="assets/images/icon/check-icn.png"
+                                                                 alt="Checked Icon" />
+
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Packaging Selection -->
+                                        <div class="tp-product-details-action-wrapper mt-3">
+                                            <div class="tp-product-details-action-item-wrapper align-items-center">
+                                                <div class="row align-items-end">
+                                                    <div class="col-xl-6 col-sm-12">
+                                                        <div class="tp-product-quantity mb-15">
+                                                            <h3 class="tp-product-details-action-title">Packaging</h3>
+                                                            <div class="select-dropdown">
+                                                                <select id="packagingDropdown"
+                                                                        ng-model="selectProductPackaging"
+                                                                        ng-options="capacity for capacity in getSelectedPackaging()">
+                                                                    <option value="">-- Select --</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="tp-product-details-action-wrapper">
+                                        <!--<h3 class="tp-product-details-action-title">Qty.</h3>-->
+                                        <div class="tp-product-details-action-item-wrapper  flex-md-row flex-column align-items-center gap-3">
+                                            <div class="row">
+                                                <h3 class="tp-product-details-action-title">Qty.</h3>
+                                                <div class="col-md-4">
+                                                    <div class="tp-product-details-quantity dropdown-selction ">
+                                                       
+                                                        <div class="tp-product-quantity mb-15 mr-15">
+                                                            <!-- <select class="custom-dropdown" ng-init="selectedQuantity=1"
+                                                                    id="quantity">
+                                                                <option ng-repeat="n in [1,2,3,4,5,6,7,8,9,10]"
+                                                                        value="{{n}}">
+                                                                    {{n}}
+                                                                </option>
+                                                            </select> -->
+
+                                                              <div class="qty" data-qty>
+                                                                            <button type="button" class="qty__btn" data-qty-minus aria-label="Decrease quantity">−</button>
+                                                                            <input type="number" class="qty__input" value="1" min="1" max="99" step="1" inputmode="numeric" />
+                                                                            <button type="button" class="qty__btn" data-qty-plus aria-label="Increase quantity">+</button>
+                                                                        </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-4">
+                                                    <div class="tp-product-details-add-to-cart w-100 mb-15 mr-5">
+                                                        <button class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                ng-click="addToCart()">
+                                                            <span class="me-2 mt-1">
+                                                                <i class="fa fa-shopping-bag "></i>
+                                                            </span>
+                                                            Add To Cart
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="tp-product-details-add-to-cart w-100 mb-15 mr-5">
+                                                        <button class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                ng-click="addToWishList()">
+                                                            <span class="me-2 mt-1">
+                                                                <i class="fa fa-shopping-bag "></i>
+                                                            </span>
+                                                            Buy Now
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="col-md-4">
+                                                    <div class="tp-product-details-add-to-cart w-100 mb-15 mr-5">
+                                                        <button class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                ng-click="checkQuoteAccess()">
+                                                            <span>Request For Quote</span>
+                                                        </button>
+                                                    </div>
+                                                </div> -->
+
+
+                                            </div>
+                                        </div>
+                                        <!-- <button class="tp-product-details-buy-now-btn w-100">Buy Now</button> -->
+                                    </div>
+
+                                </div>
+                                <!-- <button class="tp-product-details-buy-now-btn w-100">Buy Now</button> -->
+                                <div class="tp-product-details-action-sm d-flex flex-wrap text-center gap-4 mt-3">
+                                    <!--<div ng-repeat="tip in TooltipList"
+                                             ng-if="tip.ProductCode.split(',').indexOf(currentProductCode) !== -1"
+                                             data-bs-toggle="tooltip"
+                                             title="{{ tip.TooltipText }}"
+                                             ng-init="tooltipInit($last)">
+
+                                            <div ng-class="tip.TooltipIcon === '13.png' ? 'product-details-logo1' : 'product-details-logo'">
+                                                <img ng-src="http://localhost:44336/Content/Images/{{ tip.TooltipIcon }}" alt="{{ tip.TooltipText }}" />
+                                                <div class="tooltip-text mt-2" style="font-size: 0.9rem; color: #333;">
+                                                    {{ tip.TooltipText }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>-->
+
+
+                                    <div class="tp-product-details-action-sm d-flex flex-wrap text-center gap-4 mt-3">
+                                        <div ng-repeat="tooltip in TooltipList | filter:{ ProductCode: data.Productcode } track by tooltip.TooltipID"
+                                             data-bs-toggle="tooltip"
+                                             title="{{tooltip.TooltipText}}"
+                                             ng-init="$last && tooltipInit(true)">
+
+                                            <div class="product-details-logo">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ tooltip.TooltipIcon }}"
+                                                     alt="{{ tooltip.TooltipText }}" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+
+                                  <!---Download Button Start-->
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <p class="tp-product-details-title-small-heading">Downloads</p>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                IFU
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                MSDS
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                Brochure
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                </div>
+
+                                <!---Download Button End-->
+
+
+                                <div class="accordion">
+                                    <div class="accordion-item">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header"
+                                             ng-click="toggleAccordion('description')"
+                                             ng-class="{ 'active': accordion.description }">
+                                            Product Description
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.description" ng-bind-html="trustHTML(data.ProductDescription)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" ng-if="data.DirectionToUse">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header"
+                                             ng-click="toggleAccordion('directions')"
+                                             ng-class="{ 'active': accordion.directions }">
+                                            Direction To Use
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.directions" ng-bind-html="trustHTML(data.DirectionToUse)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" ng-if="data.AdditionalInfo">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header"
+                                             ng-click="toggleAccordion('additionalInfo')"
+                                             ng-class="{ 'active': accordion.additionalInfo }">
+                                            Additional Info
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.additionalInfo" ng-bind-html="trustHTML(data.AdditionalInfo)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div ng-bind-html="trustHTML(data.ProductDescription)"></div>-->
+                                <!--</p>
+
+                                <div class="tp-product-details-msg mt-15 mb-15">
+                                    <p class="tp-product-details-title-small-heading">Applicability</p>
+                                    <div ng-bind-html="trustHTML(data.Applicability)"></div>
+                                </div>
+
+                                <p class="tp-product-details-title-small-heading">Packaging:</p>-->
+                                <!--<p class="mb-0">1X Syringe Of 2 GM</p>
+                                <p>2X Applicator Tips</p>-->
+                                <!--<div>{{data.ProductPackaging}}</div>-->
+                                <!--<p class="tp-product-details-title-small-heading">
+                                    Life-like aesthetics for posterior
+                                    restorations
+                                </p>-->
+                                <!--<div class="tp-product-details-title-small-heading" ng-bind-html="trustHTML(data.AdditionalInfo)"></div>-->
+                                <!-- <div class="tp-product-details-social">
+                                   <span><i class="fa-regular fa-share-alt"></i>   Share: </span>
+                                   <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                   <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div> -->
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product Review Section Start -->
+            <!--<div class="tp-product-review-area pt-60 pb-60">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="tp-product-review-wrapper">
+                            <div class="tp-product-review-top d-flex justify-content-between align-items-center mb-40">
+                                <div class="tp-product-review-title-wrapper">
+                                    <h3 class="tp-product-review-title tp-section-title-2">Reviews ({{ totalReviews || 0 }})</h3>-->
+            <!-- Average Rating Display -->
+            <!--<div class="tp-product-details-rating-wrapper d-flex align-items-center mt-10" ng-if="totalReviews > 0">
+            <div class="tp-product-details-rating review-rating-stars">-->
+            <!-- Angular logic to display average stars -->
+            <!--<span ng-repeat="star in getStarsArray(averageRating) track by $index">
+                            <i ng-class="{'fas fa-star': star === 1, 'fas fa-star-half-alt': star === 0.5, 'far fa-star': star === 0}"></i>
+                        </span>
+                    </div>
+                    <div class="tp-product-details-reviews">
+                        <span>({{ averageRating | number:1 }} Average Rating)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-product-review-add-btn">-->
+            <!-- Button to toggle review form -->
+            <!--<button type="button" class="tp-btn tp-btn-border" ng-click="toggleReviewForm()">
+                        <i class="fa-regular fa-pen-to-square"></i> Write a Review
+                    </button>
+                </div>
+            </div>-->
+            <!-- Review Form (Initially Hidden) -->
+            <!--<div class="tp-product-review-form" ng-show="showReviewForm">
+            <h4 class="tp-product-review-form-title mb-20">Write Your Review</h4>
+            <form name="reviewForm" ng-submit="submitReview(reviewForm)">-->
+            <!-- Rating Input -->
+            <!--<div class="tp-product-review-form-rating mb-20">
+            <label>Your Rating *</label>
+            <div class="review-form-rating">
+                <i ng-repeat="i in [1, 2, 3, 4, 5]"
+                   class="fa-regular fa-star"
+                   ng-class="{'fas': i <= (currentRatingHover || newReview.Rating), 'far': i > (currentRatingHover || newReview.Rating)}"
+                   ng-click="setRating(i)"
+                   ng-mouseover="hoverRating(i)"
+                   ng-mouseleave="resetHoverRating()"></i>
+                <input type="hidden" ng-model="newReview.Rating" required>-->
+            <!-- Hidden input for validation -->
+            <!--</div>
+                <span ng-show="reviewForm.submitted && !newReview.Rating" style="color: red; font-size: 0.8em;">Rating is required.</span>
+            </div>-->
+            <!-- Review Title -->
+            <!--<div class="profile__input-box mb-20">
+                <div class="profile__input">
+                    <label for="reviewTitle">Review Title</label>
+                    <input type="text" id="reviewTitle" placeholder="Enter review title (optional)" ng-model="newReview.ReviewTitle">
+                    <span><i class="fa-regular fa-pen"></i></span>
+                </div>
+            </div>-->
+            <!-- Review Comment -->
+            <!--<div class="profile__input-box mb-20">
+                <div class="profile__input">
+                    <label for="reviewComment">Your Review *</label>
+                    <textarea id="reviewComment" placeholder="Write your comments here..." ng-model="newReview.ReviewComment" required></textarea>
+                    <span><i class="fa-regular fa-comment-dots"></i></span>
+                </div>
+                <span ng-show="reviewForm.submitted && reviewForm.reviewComment.$error.required" style="color: red; font-size: 0.8em;">Comment is required.</span>
+            </div>-->
+            <!-- Submit Button -->
+            <!--<div class="profile__btn">
+                <button type="submit" class="tp-btn tp-btn-discover" ng-disabled="reviewSubmitInProgress">
+                    {{ reviewSubmitInProgress ? 'Submitting...' : 'Submit Review' }}
+                </button>
+            </div>-->
+            <!-- Submission Messages -->
+            <!--<div ng-if="reviewFormMessage" class="alert alert-success mt-20">{{ reviewFormMessage }}</div>
+                <div ng-if="reviewFormError" class="alert alert-danger mt-20">{{ reviewFormError }}</div>
+
+            </form>
+            <hr class="mt-40 mb-40">-->
+            <!-- Separator -->
+            <!--</div>-->
+            <!-- End Review Form -->
+            <!-- List Existing Reviews -->
+            <!--<div class="tp-product-review-list">-->
+            <!-- Single Review Item -->
+            <!--<div class="tp-product-review-item mb-30 pb-30" ng-repeat="review in reviewList | orderBy:'-ReviewDate'">
+            <div class="tp-product-review-avater d-flex align-items-center mb-20">-->
+            <!-- <div class="tp-product-review-avater-thumb">
+                <img src="assets/img/users/user-1.jpg" alt=""> Optional user avatar
+            </div> -->
+            <!--<div class="tp-product-review-avater-info">
+            <h5 class="tp-product-review-avater-name">{{ review.UserName || 'Anonymous' }}</h5>
+            <span class="tp-product-review-avater-meta">{{ review.ReviewDate | date:'mediumDate' }}</span>-->
+            <!-- <span class="tp-product-review-avater-meta"> | Verified Purchase</span> Optional -->
+            <!--</div>
+            </div>
+            <div class="tp-product-review-rating-wrapper d-flex align-items-center mb-15">
+                <div class="tp-product-review-rating review-rating-stars">-->
+            <!-- Angular logic to display individual review stars -->
+            <!--<span ng-repeat="star in getStarsArray(review.Rating) track by $index">
+                        <i ng-class="{'fas fa-star': star === 1, 'fas fa-star-half-alt': star === 0.5, 'far fa-star': star === 0}"></i>
+                    </span>
+                </div>
+            </div>
+            <h6 class="tp-product-review-title" ng-if="review.ReviewTitle">{{review.ReviewTitle}}</h6>
+            <p class="tp-product-review-content">{{ review.ReviewComment }}</p>-->
+            <!-- *** ADMIN REPLY SECTION - CORRECTED BINDINGS *** -->
+            <!--<div class="admin-reply-section mt-20" ng-if="review.AdminReply">-->
+            <!-- Use camelCase 'adminReply' -->
+            <!--<hr style="border-top: 1px dashed #ddd;">
+            <div class="d-flex">
+                <div class="flex-shrink-0 me-3">-->
+            <!-- Optional: Add an icon or small avatar for admin -->
+            <!--<i class="fas fa-store text-primary" style="font-size: 1.5em;"></i>
+            </div>
+            <div class="flex-grow-1 admin-reply-display" style="background-color: #f8f9fa; padding: 10px; border-radius: 4px;">
+                <h6 class="mb-1" style="color: #555; font-size: 0.95em;">Store Reply</h6>
+                <p class="mb-1">{{ review.AdminReply }}</p>-->
+            <!-- Bind camelCase 'adminReply' -->
+            <!--<small class="text-muted" style="font-size: 0.8em;">{{ review.AdminReplyDate  }}</small>-->
+            <!-- Bind camelCase 'adminReplyDate' -->
+            <!--</div>
+                </div>
+            </div>-->
+            <!-- *** END ADMIN REPLY SECTION *** -->
+            <!--</div>-->
+            <!-- End Single Review Item -->
+            <!-- No Reviews Message -->
+            <!--<div class="text-center pt-20" ng-if="!reviewList || reviewList.length === 0">
+                                        <p>There are no reviews yet. Be the first to review this product!</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+            <!-- Product Review Section Start -->
+            <!-- <div class="tp-product-review-area pt-40 pb-40">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="tp-product-review-wrapper">
+                                <div class="tp-product-review-top d-flex justify-content-between align-items-center mb-40">
+                                    <div class="tp-product-review-title-wrapper">
+                                        <h3 class="tp-product-review-title tp-section-title-2 Products-Similar">
+                                            Reviews ({{
+                                            totalReviews
+                                            || 0
+                                            }})
+                                        </h3>
+                                        <div class="tp-product-details-rating-wrapper d-flex align-items-center mt-10"
+                                             ng-if="totalReviews > 0">
+                                            <div class="tp-product-details-rating review-rating-stars">
+                                                <span ng-repeat="star in getStarsArray(averageRating) track by $index">
+                                                    <i ng-class="{'fas fa-star': star === 1, 'fas fa-star-half-alt': star === 0.5, 'far fa-star': star === 0}"></i>
+                                                </span>
+                                            </div>
+                                            <div class="tp-product-details-reviews">
+                                                <span>({{ averageRating | number:1 }} Average Rating)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tp-product-review-add-btn">
+                                        <button type="button" class="tp-btn tp-btn-border"
+                                                ng-click="toggleReviewForm()">
+                                            <i class="fa-regular fa-pen-to-square"></i> Write a Review
+                                        </button>
+                                    </div>
+                                </div>
+
+
+                                <div class="tp-product-review-form" ng-show="showReviewForm">
+                                    <h4 class="tp-product-review-form-title mb-20">Write Your Review</h4>
+                                    <form name="reviewForm" ng-submit="submitReview(reviewForm)">
+                                        <div class="tp-product-review-form-rating mb-20">
+                                            <label>Your Rating *</label>
+                                            <div class="review-form-rating">
+                                                <i ng-repeat="i in [1, 2, 3, 4, 5]" class="fa-regular fa-star"
+                                                   ng-class="{'fas': i <= (currentRatingHover || newReview.Rating), 'far': i > (currentRatingHover || newReview.Rating)}"
+                                                   ng-click="setRating(i)" ng-mouseover="hoverRating(i)"
+                                                   ng-mouseleave="resetHoverRating()"></i>
+                                                <input type="hidden" ng-model="newReview.Rating" required>
+                                            </div>
+                                            <span ng-show="reviewForm.submitted && !newReview.Rating"
+                                                  style="color: red; font-size: 0.8em;">Rating is required.</span>
+                                        </div>
+
+
+                                        <div class="profile__input-box mb-20">
+                                            <div class="profile__input">
+                                                <label for="reviewTitle">Review Title</label>
+                                                <input type="text" id="reviewTitle"
+                                                       placeholder="Enter review title (optional)"
+                                                       ng-model="newReview.ReviewTitle">
+                                                <span><i class="fa-regular fa-pen"></i></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="profile__input-box mb-20">
+                                            <div class="profile__input">
+                                                <label for="reviewComment">Your Review *</label>
+                                                <textarea id="reviewComment" placeholder="Write your comments here..."
+                                                          ng-model="newReview.ReviewComment" required></textarea>
+                                                <span><i class="fa-regular fa-comment-dots"></i></span>
+                                            </div>
+                                            <span ng-show="reviewForm.submitted && reviewForm.reviewComment.$error.required"
+                                                  style="color: red; font-size: 0.8em;">Comment is required.</span>
+                                        </div>
+
+                                        <div class="profile__btn">
+                                            <button type="submit" class="tp-btn tp-btn-discover"
+                                                    ng-disabled="reviewSubmitInProgress">
+                                                {{ reviewSubmitInProgress ? 'Submitting...' : 'Submit Review' }}
+                                            </button>
+                                        </div>
+
+                                        <div ng-if="reviewFormMessage" class="alert alert-success mt-20">
+                                            {{ reviewFormMessage}}
+                                        </div>
+                                        <div ng-if="reviewFormError" class="alert alert-danger mt-20">
+                                            {{ reviewFormError}}
+                                        </div>
+
+                                    </form>
+                                    <hr class="mt-40 mb-40"> 
+                                </div>
+
+                                <div class="tp-product-review-list">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-4"
+                                             ng-repeat="review in reviewList | orderBy:'-ReviewDate'">
+                                            <div class="tp-product-review-item pb-3  rounded shadow-sm h-100">
+                                                <div class="tp-product-review-avater d-flex align-items-center mb-3">
+                                                    <div class="tp-product-review-avater-thumb me-3">
+                                                        <img ng-src="https://t4.ftcdn.net/jpg/05/11/55/91/360_F_511559113_UTxNAE1EP40z1qZ8hIzGNrB0LwqwjruK.jpg"
+                                                             alt="" class="rounded-circle"
+                                                             style="width: 40px; height: 40px; object-fit: cover;">
+                                                    </div>
+
+                                                    <div class="tp-product-review-avater-info">
+                                                        <h5 class="tp-product-review-avater-name mb-0 fw-semibold text-dark">
+                                                            {{ review.UserName || 'Anonymous' }}
+                                                        </h5>
+                                                        <span class="tp-product-review-avater-meta text-muted"
+                                                              style="font-size: 0.875rem;">
+                                                            {{ review.ReviewDate | date:'mediumDate' }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="tp-product-review-rating-wrapper d-flex align-items-center mb-2">
+                                                    <div class="tp-product-review-rating review-rating-stars">
+                                                        <span ng-repeat="star in getStarsArray(review.Rating) track by $index">
+                                                            <i class="me-1" ng-class="{
+                                                      'fas fa-star text-warning': star === 1,
+                                                      'fas fa-star-half-alt text-warning': star === 0.5,
+                                                      'far fa-star text-muted': star === 0
+                                                  }"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <h6 class="tp-product-review-title text-danger"
+                                                    ng-if="review.ReviewTitle">
+                                                    {{review.ReviewTitle}}
+                                                </h6>
+
+                                                <p class="tp-product-review-content text-muted mb-2"
+                                                   style="font-size: 0.95rem;">
+                                                    {{ review.ReviewComment }}
+                                                </p>
+
+                                                <div class="admin-reply-section mt-3 p-3 bg-light rounded"
+                                                     ng-if="review.AdminReply">
+                                                    <div class="d-flex mb-2 align-items-center">
+                                                        <i class="fas fa-store text-danger me-2"
+                                                           style="font-size: 1.2em;"></i>
+                                                        <strong class="text-danger">Store Reply</strong>
+                                                    </div>
+                                                    <p class="mb-1 text-dark" style="font-size: 0.925rem;">
+                                                        {{review.AdminReply}}
+                                                    </p>
+                                                    <small class="text-muted">{{ review.AdminReplyDate }}</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="text-center pt-20 text-muted"
+                                         ng-if="!reviewList || reviewList.length === 0">
+                                        <p>There are no reviews yet. Be the first to review this product!</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Product Review Section End -->
+        </section>
+
+        <!-- product details area end -->
+        <!-- Similar Products start -->
+        <!--<section class="tp-shop-area pt-40 pb-40 grey-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12">
+                        <div class="tp-shop-main-wrapper">
+                            <div class="tp-shop-top mb-25">
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <div class="tp-section-title-wrapper-2 text-left mb-10">
+                                            <h3 class="tp-section-title-2">Similar Products</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tp-shop-items-wrapper tp-shop-item-primary">
+                                <div class="row g-3 justify-content-start">
+                                    <div class="col-xl-3 col-md-6 col-sm-6 infinite-item" ng-repeat="product in SmilarProductDetailsListByCategorySubCat | limitTo:20">
+                                        <div class="tp-product-item-2 mb-20 pb-15 border-1">
+                                            <div class="tp-product-thumb-2 p-relative z-index-1 fix w-img">
+                                                <a href="#">
+                                                    <img ng-src="http://localhost:44336/Content/Images/{{product.ProductLargimage}}" alt="{{product.ProductName}}">
+                                                    <div style="position: absolute; bottom: 10px; left: 10px; background-color: rgba(0, 0, 0, 0.5); color: white; padding: 5px 10px; border-radius: 5px; font-size: 1rem;"
+                                                         ng-if="!product.ProductStockCount || product.ProductStockCount == 0">
+                                                        <span>Out of Stock</span>
+                                                    </div>
+                                                    <div style="position: absolute; bottom: 10px; left: 90px; background-color: rgba(0, 0, 0, 0.5); color: white; padding: 5px 10px; border-radius: 5px; font-size: 1rem;">
+                                                        <i class="fas fa-star text-warning">
+
+                                                        </i>
+                                                        <span>{{ (+product.AverageRating).toFixed(1) }}</span>
+
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="tp-product-content-2 pt-15">
+                                                <h3 class="tp-product-title-2">
+                                                    <a href="#">{{product.ProductName}}</a>
+                                                </h3>
+                                                <div class="tp-product-tag-2" ng-if="product.Description">
+                                                    <a href="#">{{product.Description}}</a>
+                                                </div>
+                                                <div class="tp-product-price-wrapper-2 mb-10" ng-if="product.Price">
+                                                    <span class="tp-product-price-2 new-price">
+                                                        <i class="fa-regular fa-inr"></i> {{product.Price | number:2}}
+                                                    </span>
+                                                </div>
+                                                <a href="#" class="tp-btn tp-btn-view"
+                                                   ng-click="viewProductDetails(product.CategoryID, product.SubCategoryID, product.ProductID, product.ProductType)">
+                                                    View Details
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>-->
+
+
+
+        <section class="tp-shop-area pt-40 pb-40 grey-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12">
+                        <div class="tp-shop-main-wrapper">
+                            <div class="tp-shop-top mb-25">
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <div class="tp-section-title-wrapper-2 text-left mb-10">
+                                         <div class="title-bg">
+                                                <h3 class="tp-section-title-2 Products-Similar ">Recommended for You</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tp-shop-items-wrapper tp-shop-item-primary">
+                                <!-- Swiper Container -->
+                                <div class="swiper similar-products-swiper">
+                                    <!-- Additional required wrapper -->
+                                    <div class="swiper-wrapper">
+                                        <!-- Slides -->
+                                        <div class="swiper-slide"
+                                             ng-repeat="product in SmilarProductDetailsListByCategorySubCat | limitTo:20">
+                                            <div class="tp-product-item-2 mb-20 border-1 d-flex flex-column h-100">
+                                                <!-- Product Image -->
+                                                <div class="tp-product-thumb-2 p-relative z-index-1 fix w-img"
+                                                     style="height: 250px; width: 100%; overflow: hidden;">
+                                                    <a href="#">
+                                                        <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{product.ProductLargimage || 'no-image.png'}}"
+                                                             class="img-product-similar w-100 h-100 object-fit-contain"
+                                                             alt="{{product.ProductName}}">
+                                                        <div ng-if="!product.ProductStockCount || product.ProductStockCount == 0"
+                                                             class="out-of-stock">Out of Stock</div>
+                                                    </a>
+                                                </div>
+
+                                                <!-- Product Content -->
+                                                <div class="tp-product-content-2 pt-15 text-left p-3">
+                                                    <h3 class="tp-product-title-2 mb-2">
+                                                        <a href="#">
+                                                            {{ product.ProductName | limitTo: 20 }}
+                                                        </a>
+                                                    </h3>
+                                                    <div class="tp-product-price-wrapper-2 mb-3" ng-if="product.Price">
+                                                        <span class="tp-product-price-2 new-price">
+                                                            <i class="fa-regular fa-inr"></i> {{
+product.Price |
+                                                           number:2
+                                                            }}
+                                                        </span>
+                                                    </div>
+                                                    <a href="#" class="tp-btn tp-btn-view" ng-click="viewProductDetails(product.CategoryID, product.SubCategoryID, product.ProductID, product.ProductType)">
+                                                        View Details
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add navigation buttons -->
+                                    <div class="swiper-button-prev"></div>
+                                    <div class="swiper-button-next"></div>
+
+                                    <!-- Add pagination if needed -->
+                                    <!-- <div class="swiper-pagination"></div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Similar Products end -->
+        <!-- footer area start -->
+
+        <div ng-controller="HeaderController" ng-init="init()">
+            <div ng-include="'include/footer.html'"></div>
+        </div>
+
+        <!-- footer area end -->
+        <!-----Request for Quote start-->
+
+
+        <div class="modal fade tp-product-modal tp-product-modal-styleDarkRed" id="RequestForQuote" tabindex="-1"
+             aria-labelledby="RequestForQuote" aria-hidden="true" ng-init="loadCustomerDetails()">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="tp-product-modal-content d-lg-flex align-items-start">
+                        <button type="button" class="tp-product-modal-close-btn" data-bs-dismiss="modal">
+                            <i class="fa-regular fa-xmark"></i>
+                        </button>
+
+                        <div class="profile__info-content">
+                            <form>
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <div class="tp-section-title-wrapper-2 text-center mb-10">
+                                            <h3 class="tp-section-title-8">Request For Quote</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-md-6">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <input type="text" ng-model="quote.Name" class="form-control"
+                                                       placeholder="Your Name">
+                                                <span><i class="fa-regular fa-user"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-md-6">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <input type="email" ng-model="quote.Email" class="form-control"
+                                                       placeholder="Your Email">
+                                                <span><i class="fa-regular fa-envelope"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-md-6">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <input type="text" ng-model="quote.Phone" class="form-control"
+                                                       placeholder="Phone Number">
+                                                <span><i class="fa-regular fa-phone"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-md-6">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <input type="text" placeholder="Enter your location"
+                                                       ng-model="quote.Location">
+                                                <span><i class="fa-regular fa-location"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--<div class="col-xxl-12 col-md-12">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <input type="text" placeholder="Product Name" value="EPITOME HYPOKLIN" disabled>
+                                                <span><i class="fa-regular fa-tooth"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>-->
+
+                                    <div class="col-xxl-12">
+                                        <div class="profile__input-box">
+                                            <div class="profile__input">
+                                                <textarea placeholder="Enter your message"
+                                                          ng-model="quote.Message"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-12 text-center">
+                                        <div class="profile__btn">
+                                            <button type="button" class="tp-btn tp-btn-discover"
+                                                    ng-click="submitQuote()">
+                                                Submit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-----Request for Quote end-->
+        <!-- JS here -->
+        <script src="assets/js/vendor/jquery.js"></script>
+        <script src="assets/js/vendor/waypoints.js"></script>
+        <script src="assets/js/bootstrap-bundle.js"></script>
+        <script src="assets/js/meanmenu.js"></script>
+        <script src="assets/js/swiper-bundle.js"></script>
+        <script src="assets/js/slick.js"></script>
+        <script src="assets/js/range-slider.js"></script>
+        <script src="assets/js/magnific-popup.js"></script>
+        <!-- <script src="assets/js/nice-select.js"></script> -->
+        <script src="assets/js/purecounter.js"></script>
+        <script src="assets/js/countdown.js"></script>
+        <script src="assets/js/wow.js"></script>
+        <script src="assets/js/isotope-pkgd.js"></script>
+        <script src="assets/js/imagesloaded-pkgd.js"></script>
+        <script src="assets/js/ajax-form.js"></script>
+        <script src="assets/js/main.js"></script>
+
+        <script>
+            document.getElementById("getCurrentYear").innerHTML = new Date().getFullYear();
+        </script>
+        <!--<script>
+            const select = document.getElementById("numberDropdown");
+            for (let i = 1; i <= 50; i++) {
+                const option = document.createElement("option");
+                option.value = i;
+                option.text = i;
+                select.appendChild(option);
+            }
+        </script>-->
+        <!---Mega menu start-->
+        <link rel="stylesheet" href="assets/css/ruby-menu.css">
+        <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+        <link rel="stylesheet" href="assets/css/menu-style.css">
+        <script src="assets/js/menu-js.js"></script>
+        <script src="assets/js/menu-main.js"></script>
+
+        <script src="assets/js/header.js"></script>
+        <!---Mega menu end-->
+
+
+        <script src="assets/share-btn/script.js"></script>
+        <link rel="stylesheet" href="assets/share-btn/style.css">
+
+
+
+        <link rel="stylesheet" href="assets/color-swatches/style.css">
+
+        <script>
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        </script>
+
+
+<script>
+        // Attach behavior (works for any .qty on the page)
+        document.addEventListener('click', function (e) {
+            const minus = e.target.closest('[data-qty-minus]');
+            const plus = e.target.closest('[data-qty-plus]');
+            if (!minus && !plus) return;
+
+            const wrap = e.target.closest('[data-qty]');
+            const input = wrap.querySelector('.qty__input');
+            if (!input || wrap.classList.contains('is-disabled')) return;
+
+            const step = Number(input.step) || 1;
+            const min = input.min === '' ? -Infinity : Number(input.min);
+            const max = input.max === '' ? Infinity : Number(input.max);
+            const val = Number(input.value) || 0;
+
+            const next = plus ? val + step : val - step;
+            input.value = Math.min(Math.max(next, min), max);
+
+            // Emit a change event so listeners can react
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+
+    </script>
+
+
+</body>
+
+
+</html>

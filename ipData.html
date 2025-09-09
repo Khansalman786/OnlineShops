@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My IP and Country</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .info {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .info p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    .loading {
+      color: #888;
+      font-style: italic;
+    }
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+    .value {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your Information:</h1>
+  <div class="info">
+    <p><strong>IP Address:</strong> <span id="ip" class="loading">Loading...</span></p>
+    <p><strong>Country:</strong> <span id="country" class="loading">Loading...</span></p>
+    <p><strong>Location:</strong> <span id="location" class="loading">Loading...</span></p>
+  </div>
+
+  <script>
+    function fetchIPData() {
+      fetch('https://ipapi.co/json/')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          document.getElementById('ip').textContent = data.ip || 'Not available';
+          document.getElementById('country').textContent = data.country_name || 'Not available';
+          document.getElementById('location').textContent = `${data.city || 'City not available'}, ${data.region || 'Region not available'}`;
+        })
+        .catch(error => {
+          console.error('Error fetching data:', error);
+          document.getElementById('ip').textContent = 'Error';
+          document.getElementById('country').textContent = 'Error';
+          document.getElementById('location').textContent = 'Error';
+          document.getElementById('ip').classList.add('error');
+          document.getElementById('country').classList.add('error');
+          document.getElementById('location').classList.add('error');
+        });
+    }
+
+    fetchIPData();
+  </script>
+</body>
+</html>

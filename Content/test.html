@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Debounce Example</title>
+</head>
+<body>
+
+<input type="text" id="searchInput" placeholder="Type something..." />
+
+<script>
+  // ✅ Debounce function definition
+  function debounce(fn, delay) {
+    let timer;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        fn(...args);
+      }, delay);
+    };
+  }
+
+  // ✅ Actual function to be called
+  function handleInput(e) {
+    console.log("User typed:", e.target.value);
+  }
+
+  // ✅ Debounced version
+  const debouncedInput = debounce(handleInput, 1000);
+
+  // ✅ Event Listener
+  const input = document.getElementById("searchInput");
+  input.addEventListener("input", debouncedInput);
+</script>
+
+</body>
+</html>

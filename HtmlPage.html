@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en" ng-app="Brulon">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Website</title>
+    <!-- Include CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <!-- Include CSS for Slider/Carousel (e.g., Slick Carousel) -->
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="Scripts/angular.js"></script>
+
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+
+    <!-- Controllers (Controllers should be loaded last) -->
+    <script src="angular_script/Controller/HomePageController.js"></script>
+    <style>
+        body {
+            padding-top: 0; /* Adjust if you have a fixed navbar */
+        }
+
+        /* Prevent FOUC (Flash of Unstyled Content) */
+        [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+            display: none !important;
+        }
+
+        /* Banner */
+        .banner-section .carousel-item img {
+            max-height: 500px; /* Adjust as needed */
+            object-fit: cover;
+        }
+
+        .banner-section .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.5); /* Darker background for text */
+            border-radius: 5px;
+            padding: 1rem;
+        }
+
+        /* Product Types */
+        .product-types-section .card {
+            transition: transform .2s ease-in-out;
+        }
+
+            .product-types-section .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+
+        .product-types-section .product-type-icon {
+            max-height: 150px; /* Adjust size */
+            width: auto;
+            margin: 1rem auto; /* Center icon */
+            object-fit: contain;
+        }
+
+        .product-types-section .card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* About Us */
+        .about-us-section img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Products (Favourites, Slider) */
+        .product-card {
+            border: 1px solid #eee;
+            transition: box-shadow .2s ease-in-out;
+            height: 100%; /* Ensure cards in a row have same height */
+        }
+
+            .product-card:hover {
+                box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            }
+
+            .product-card .card-img-top {
+                height: 200px; /* Fixed height for product images */
+                object-fit: contain; /* Or 'cover' depending on image aspect ratio */
+                padding: 10px;
+            }
+
+            .product-card .card-body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .product-card .card-title {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .product-card .card-text {
+                font-size: 0.9rem;
+                flex-grow: 1; /* Allow text to take up space */
+                margin-bottom: 1rem;
+            }
+
+            .product-card .btn {
+                margin-top: auto; /* Push button to bottom */
+            }
+
+
+        /* Clinical Lab */
+        .clinical-lab-section .card-img-top {
+            height: 180px;
+            object-fit: cover;
+        }
+
+        /* News/Events */
+        .news-events-section .card-img-top {
+            height: 160px;
+            object-fit: cover;
+        }
+
+        /* Sliders / Carousels */
+        .product-slick-slider .slick-slide,
+        .client-slick-slider .slick-slide {
+            padding: 0 10px; /* Spacing between slides */
+        }
+
+        .client-logo {
+            max-height: 80px; /* Adjust client logo size */
+            width: auto;
+            margin: 15px auto;
+            filter: grayscale(100%); /* Optional: make logos grayscale */
+            transition: filter 0.3s ease;
+            opacity: 0.7;
+        }
+
+            .client-logo:hover {
+                filter: grayscale(0%);
+                opacity: 1;
+            }
+
+        /* Slick Carousel Arrows */
+        .slick-prev:before,
+        .slick-next:before {
+            color: #333; /* Darker arrows */
+            font-size: 25px;
+        }
+
+        /* Basic Responsive */
+        @media (max-width: 768px) {
+            .banner-section .carousel-item img {
+                max-height: 350px;
+            }
+
+            .product-card .card-img-top {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body ng-controller="HomePageController" ng-cloak>
+
+    <!-- Loading Indicator -->
+    <div ng-if="loading">Loading homepage data...</div>
+
+    <!-- Error Message -->
+    <div ng-if="error" class="alert alert-danger">Error loading data: {{ errorMessage }}</div>
+
+    <div ng-if="!loading && !error">
+        <!-- 1. Display Banner (Using Bootstrap Carousel as an example) -->
+        <section id="banner" class="banner-section mb-5">
+            <div id="homeBannerCarousel" class="carousel slide" data-bs-ride="carousel" ng-if="homeData.Banners.length > 0">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#homeBannerCarousel" ng-repeat="banner in homeData.Banners"
+                            data-bs-slide-to="{{$index}}" ng-class="{active: $first}" aria-label="Slide {{$index + 1}}">
+                    </button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item" ng-repeat="banner in homeData.Banners" ng-class="{active: $first}">
+                        <img ng-src="{{ banner.ImageUrl }}" class="d-block w-100" alt="{{ banner.Title }}">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 ng-if="banner.Title">{{ banner.Title }}</h5>
+                            <p ng-if="banner.SubTitle">{{ banner.SubTitle }}</p>
+                            <a ng-if="banner.LinkUrl" href="{{ banner.LinkUrl }}" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Show Product Types -->
+        <section id="product-types" class="product-types-section container mb-5" ng-if="homeData.ProductTypes.length > 0">
+            <h2 class="text-center mb-4">Product Categories</h2>
+            <div class="row">
+                <div class="col-md-4 col-sm-6 mb-3" ng-repeat="ptype in homeData.ProductTypes">
+                    <div class="card text-center">
+                        <a ng-href="{{ ptype.LinkUrl || '#' }}">
+                            <img ng-if="ptype.IconUrl" ng-src="{{ ptype.IconUrl }}" class="card-img-top product-type-icon" alt="{{ ptype.Name }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ ptype.Name }}</h5>
+                                <p class="card-text" ng-if="ptype.Description">{{ ptype.Description }}</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Us Section -->
+        <section id="about-us" class="about-us-section bg-light py-5 mb-5" ng-if="homeData.AboutUs">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6" ng-if="homeData.AboutUs.ImageUrl">
+                        <img ng-src="{{ homeData.AboutUs.ImageUrl }}" class="img-fluid rounded" alt="About Us">
+                    </div>
+                    <div ng-class="{'col-md-6': homeData.AboutUs.ImageUrl, 'col-md-12': !homeData.AboutUs.ImageUrl}">
+                        <h2>{{ homeData.AboutUs.Title }}</h2>
+                        <div ng-bind-html="trustHTML(homeData.AboutUs.ContentHTML)"></div>
+                        <!-- Add a "Read More" button if applicable -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Display Favourites -->
+        <section id="favourites" class="favourites-section container mb-5" ng-if="homeData.Favourites.length > 0">
+            <h2 class="text-center mb-4">Our Favourites</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-3" ng-repeat="fav in homeData.Favourites">
+                    <div class="card product-card">
+                        <img ng-src="{{ fav.ImageUrl_Small }}" class="card-img-top" alt="{{ fav.Name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ fav.Name }}</h5>
+                            <p class="card-text" ng-if="fav.Description">{{ fav.Description | limitTo: 100 }}{{ fav.Description.length > 100 ? '...' : '' }}</p>
+                            <p class="card-text" ng-if="fav.Price"><strong>Price: {{ fav.Price | currency }}</strong></p>
+                            <a href="/product/{{fav.ProductID}}" class="btn btn-sm btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Clinical & Laboratory Solutions -->
+        <section id="clinical-lab" class="clinical-lab-section py-5 mb-5" ng-if="homeData.ClinicalLabSolutions.length > 0">
+            <div class="container">
+                <h2 class="text-center mb-4">Clinical & Laboratory Solutions</h2>
+                <div class="row">
+                    <div class="col-md-6 col-lg-4 mb-4" ng-repeat="sol in homeData.ClinicalLabSolutions">
+                        <div class="card h-100">
+                            <img ng-if="sol.ImageUrl" ng-src="{{ sol.ImageUrl }}" class="card-img-top" alt="{{ sol.Title }}">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ sol.Title }}</h5>
+                                <p class="card-text flex-grow-1" ng-if="sol.Summary">{{ sol.Summary }}</p>
+                                <a ng-if="sol.LinkUrl" href="{{ sol.LinkUrl }}" class="btn btn-secondary mt-auto">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. News & Events Section -->
+        <section id="news-events" class="news-events-section bg-light py-5 mb-5" ng-if="homeData.NewsEvents.length > 0">
+            <div class="container">
+                <h2 class="text-center mb-4">News & Events</h2>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3" ng-repeat="item in homeData.NewsEvents">
+                        <div class="card h-100">
+                            <img ng-if="item.ImageUrl" ng-src="{{ item.ImageUrl }}" class="card-img-top" alt="{{ item.Title }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ item.Title }}</h5>
+                                <p class="card-text"><small class="text-muted">{{ item.IsNews ? 'News' : 'Event' }} | {{ (item.EventDate || item.CreatedAt) | date:'mediumDate' }}</small></p>
+                                <p class="card-text" ng-if="item.Summary">{{ item.Summary }}</p>
+                                <a ng-if="item.LinkUrl" href="{{ item.LinkUrl }}" class="btn btn-sm btn-info">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Products Slider (Using Slick Carousel as example) -->
+        <section id="product-slider" class="product-slider-section container mb-5" ng-if="homeData.ProductsSlider.length > 0">
+            <h2 class="text-center mb-4">Featured Products</h2>
+            <!-- Add the slick-directive attribute here -->
+            <div class="product-slick-slider" slick-directive>
+                <div class="slider-item" ng-repeat="prod in homeData.ProductsSlider">
+                    <div class="card product-card mx-2">
+                        <img ng-src="{{ prod.ImageUrl_Large }}" class="card-img-top" alt="{{ prod.Name }}">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ prod.Name }}</h5>
+                            <p class="card-text" ng-if="prod.Price"><strong>{{ prod.Price | currency }}</strong></p>
+                            <a href="/product/{{prod.ProductID}}" class="btn btn-sm btn-outline-primary">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Clients Carousel (Using Slick Carousel as example) -->
+        <section id="clients-carousel" class="clients-carousel-section bg-light py-5" ng-if="homeData.Clients.length > 0">
+            <div class="container">
+                <h2 class="text-center mb-4">Our Clients</h2>
+                <!-- Add the slick-directive attribute here -->
+                <div class="client-slick-slider" slick-directive>
+                    <div class="slider-item text-center" ng-repeat="client in homeData.Clients">
+                        <a ng-href="{{ client.WebsiteUrl || '#' }}" target="_blank" rel="noopener">
+                            <img ng-src="{{ client.LogoUrl }}" class="client-logo img-fluid" alt="{{ client.Name }}">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- End main content wrapper -->
+    <!-- Footer -->
+    <footer class="text-center mt-5 py-3 bg-dark text-white">
+        <p>© {{ currentYear }} Your Company Name. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Include JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- Slick requires jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-sanitize.min.js"></script> <!-- For ng-bind-html -->
+    <!-- Include JS for Slider/Carousel (e.g., Slick Carousel) -->
+    <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <!-- Your AngularJS App -->
+    <script src="js/app.js"></script>
+    <script src="js/services/apiService.js"></script>
+    <script src="js/controllers/homePageController.js"></script>
+    <script src="js/directives/slickDirective.js"></script> <!-- Slick Initializer Directive -->
+
+</body>
+</html>

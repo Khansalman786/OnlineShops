@@ -1,0 +1,856 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group</title>
+    <meta name="description"
+          content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <script src="Scripts/angular.js"></script>
+
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+
+    <!-- Controllers (Controllers should be loaded last) -->
+    <!--<script src="angular_script/Controller/RegisterController.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+
+    <!-- CSS here -->
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
+      <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+      <link rel="stylesheet" href="assets/css/slick.css">
+      <link rel="stylesheet" href="assets/css/magnific-popup.css">
+      <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+      <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+      <link rel="stylesheet" href="assets/css/spacing.css">
+
+
+      <link rel="stylesheet" href="assets/css/customize.css"> -->
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <link rel="stylesheet" href="assets/css/loading.css">
+    <script src="angular_script/Controller/CheckoutController.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tp-checkout-input {
+            margin-bottom: 15px;
+        }
+
+
+        .tp-order-info-list-item:last-child {
+            border-bottom: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                        stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+    <!-- header area start -->
+
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+
+
+    <!-- header area end -->
+
+    <main ng-controller="CheckoutController" ng-init="init()">
+
+        <!-- breadcrumb area start -->
+        <section class="breadcrumb__area include-bg pt-95 pb-50" data-bg-color="#EFF1F5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="breadcrumb__content p-relative z-index-1">
+                            <h3 class="breadcrumb__title">Checkout</h3>
+                            <!-- <div class="breadcrumb__list">
+                                <span><a href="#">Home</a></span>
+                                <span>Checkout</span>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- breadcrumb area end -->
+        <!-- checkout area start -->
+        <section class="tp-checkout-area pb-120" data-bg-color="#EFF1F5">
+            <div class="container">
+                <div class="row">
+                    <!-- Left Side: Login & Coupon -->
+                    <div class="col-xl-7 col-lg-7">
+                        <div class="tp-checkout-verify">
+                            <!--<div class="tp-checkout-verify-item">
+                <p class="tp-checkout-verify-reveal">
+                    Returning customer?
+                    <button type="button" class="tp-checkout-login-form-reveal-btn">Click here to login</button>
+                </p>
+
+                <div id="tpReturnCustomerLoginForm" class="tp-return-customer ">
+                    <form action="#">
+                        <div class="tp-return-customer-input">
+                            <label>Email</label>
+                            <input type="text" placeholder="Your Email">
+                        </div>
+                        <div class="tp-return-customer-input">
+                            <label>Password</label>
+                            <input type="password" placeholder="Password">
+                        </div>
+                        <div class="tp-return-customer-suggetions d-sm-flex align-items-center justify-content-between mb-20">
+                            <div class="tp-return-customer-remeber">
+                                <input id="remeber" type="checkbox">
+                                <label for="remeber">Remember me</label>
+                            </div>
+                            <div class="tp-return-customer-forgot">
+                                <a href="forgot.html">Forgot Password?</a>
+                            </div>
+                        </div>
+                        <button type="submit" class="tp-return-customer-btn tp-checkout-btn">Login</button>
+                    </form>
+                </div>
+            </div>-->
+                            <!--<div class="tp-checkout-verify-item">
+            <p class="tp-checkout-verify-reveal">
+                Have a coupon?
+                <button type="button" class="tp-checkout-coupon-form-reveal-btn">Click here to enter your code</button>
+            </p>-->
+                            <!--<div id="tpCheckoutCouponForm" class="tp-return-customer">
+                <form action="#">
+                    <div class="tp-return-customer-input">
+                        <label>Coupon Code :</label>
+                        <input type="text" placeholder="Coupon">
+                    </div>
+                    <button type="submit" class="tp-return-customer-btn tp-checkout-btn">Apply</button>
+                </form>
+            </div>-->
+                            <!-- ... (Coupon Form Section) ... -->
+                            <!-- Coupon form section remains largely the same, just ensure flags match -->
+                            <!--<div id="tpCheckoutCouponForm" class="tp-return-customer">
+            <div class="row align-items-end">
+                <div class="col-xl-6 col-md-8">
+                    <div class="tp-cart-coupon">
+                        <form name="couponForm" ng-submit="applyCoupon()" novalidate>
+                            <div class="tp-cart-coupon-input-box">
+                                <label for="couponCodeInput">Have a Coupon?</label>
+                                <div class="tp-cart-coupon-input d-flex align-items-center flex-wrap">
+
+                                    <input type="text" id="couponCodeInput" placeholder="Enter Coupon Code"
+                                           ng-model="couponCodeInput"
+                                           class="me-2 mb-2"
+                                           ng-disabled="isLoadingCouponApply || appliedCoupon">-->
+                            <!-- Apply Button -->
+                            <!--<button type="submit" class="tp-btn tp-btn-sm me-2 mb-2"
+                    ng-disabled="isLoadingCouponApply || appliedCoupon || !couponCodeInput">
+                <span ng-show="!isLoadingCouponApply">Apply</span>
+                <span ng-show="isLoadingCouponApply">Applying...</span>
+            </button>-->
+                            <!-- See Available Coupons Button -->
+                            <!--<button type="button" class="tp-btn tp-btn-border tp-btn-sm me-2 mb-2"
+                    ng-click="showAvailableCoupons()" ng-disabled="isLoadingSeeCoupons">
+                See Coupons
+            </button>-->
+                            <!-- Remove Coupon Button -->
+                            <!--<button type="button" class="tp-btn tp-btn-danger tp-btn-sm mb-2"
+                        ng-if="appliedCoupon"
+                        ng-click="removeCoupon()"
+                        title="Remove Coupon {{appliedCoupon.code}}">
+                    <i class="fa fa-times"></i> Remove
+                </button>
+            </div>-->
+                            <!-- Coupon Status Messages -->
+                            <!--<div class="coupon-status-messages mt-2">
+            <div class="coupon-error-message text-danger" ng-show="couponErrorMessage">
+                {{ couponErrorMessage }}
+            </div>-->
+                            <!--<div class="applied-coupon-info text-success" ng-show="appliedCoupon && !couponErrorMessage">
+                Applied: <p>{{ appliedCoupon.code }}</p> (-{{ couponSuccessMessage  | currency:"₹":2 }})
+            </div>-->
+                            <!--</div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>-->
+                            <!-- Update Cart button column removed as updates are per item -->
+                            <!--</div>
+
+                </div>
+
+
+            </div>-->
+                        </div>
+                    </div>
+
+                    <!-- Middle: Billing Details -->
+                    <!--<div class="col-lg-7">
+    <div class="tp-checkout-bill-area">
+        <h3 class="tp-checkout-bill-title">Billing Details</h3>-->
+                    <!--<div class="col-md-12">
+        <p class="error" ng-show="InsertErrorMessage">{{ InsertErrorMessage }}</p>
+    </div>-->
+                    <!--<div class="tp-checkout-bill-form">
+    <form novalidate>
+        <div class="tp-checkout-bill-inner">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tp-checkout-input">
+                        <label>Full Name <span>*</span></label>
+                        <input type="text" ng-model="firstName" placeholder="First Name">
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="tp-checkout-input">
+                        <label>Phone <span>*</span></label>
+                        <input type="text" ng-model="contact1" placeholder="Phone">
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="tp-checkout-input">
+                        <label>Email address <span>*</span></label>
+                        <input type="email" ng-model="email" placeholder="Email Address">
+                    </div>
+                </div>-->
+                    <!-- Change Button -->
+                    <!-- Toggle Dropdown -->
+                    <!--<div class="col-md-12">
+        <div class="tp-checkout-input">
+            <button type="button" ng-click="showAddressDropdown = !showAddressDropdown" class="tp-checkout-btn">
+                Change Address
+            </button>
+        </div>
+    </div>-->
+                    <!-- Show address cards using ng-repeat -->
+                    <!--<div class="col-md-12" ng-show="showAddressDropdown">
+        <div class="tp-checkout-input" ng-repeat="item in addressesList">
+            <button type="button" class="btn btn-light w-100 text-start mb-2"
+                    ng-click="selectAddress(item)">
+                {{item.Address}} - {{item.AddressFor}}
+            </button>
+        </div>
+    </div>-->
+                    <!-- Selected address fields -->
+                    <!--<div class="col-md-12">
+        <div class="tp-checkout-input">
+            <label>Street address</label>
+            <input type="text" ng-model="selectedAddress.Address" placeholder="House number and street name">
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="tp-checkout-input">
+            <label>Country / Region</label>
+            <input type="text" readonly
+                   ng-value="(ListOFCountry | filter:{ CountryID: selectedAddress.Country })[0].CountryName || ''">
+        </div>
+    </div>-->
+                    <!--<div class="col-md-12">
+        <div class="tp-checkout-input">
+            <label>Town / City</label>
+            <input type="text" readonly
+                   ng-value="(ListOFCity | filter:{ CityID: selectedAddress.City })[0].CityName || ''">
+        </div>
+    </div>-->
+                    <!--<div class="col-md-12">
+                                <div class="tp-checkout-input">
+                                    <label>Town / City</label>
+                                    <input type="text" class="form-control"
+                                           readonly
+                                           ng-value="getCityName(selectedAddress.City)"
+                                           required
+                                           name="txtCity"
+                                           id="txtCity">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="tp-checkout-input">
+                                    <label>State / County</label>
+                                    <input type="text" readonly
+                                           ng-value="(ListOFState | filter:{ StateID: selectedAddress.State })[0].StateName || ''">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="tp-checkout-input">
+                                    <label>Postcode ZIP</label>
+                                    <input type="text" readonly ng-model="selectedAddress.postal_code">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="tp-checkout-input">
+                                    <label>Order notes (optional)</label>
+                                    <textarea ng-model="orderNotes" placeholder="Notes about your order..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>-->
+
+
+
+                    <div class="col-lg-7" ng-init="activeTab='billing'; sameAsBilling=false; billing={}; shipping={}">
+                        <!-- Tab Navigation -->
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link" ng-class="{ active: activeTab === 'billing' }" ng-click="activeTab = 'billing'">Billing Address</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" ng-class="{ active: activeTab === 'shipping' }" ng-click="activeTab = 'shipping'">Shipping Address</a>
+                            </li>
+                        </ul>
+
+                        <!-- Same as Billing Checkbox -->
+                        <!-- Same as Billing Checkbox - Only for Shipping Tab -->
+                        <!--<div ng-show="activeTab === 'shipping'" class="mb-3">
+            <input type="checkbox" id="sameAsBilling" ng-model="sameAsBilling" ng-change="copyBillingToShipping()">
+            <label for="sameAsBilling">Same as Billing Address</label>
+        </div>-->
+                        <div ng-show="activeTab === 'shipping'" class="mb-3">
+                            <input type="checkbox"
+                                   id="sameAsBilling"
+                                   ng-model="sameAsBilling"
+                                   ng-change="copyBillingToShipping()"
+                                   ng-checked="false"> <!-- Ensure default unchecked -->
+                            <label for="sameAsBilling">Same as Billing Address</label>
+                        </div>
+
+                        <!-- Billing Form -->
+                        <div class="tp-checkout-bill-area" ng-show="activeTab === 'billing'">
+                            <h3 class="tp-checkout-bill-title">Billing Details</h3>
+                            <div class="tp-checkout-bill-form">
+                                <form novalidate>
+                                    <div class="tp-checkout-bill-inner">
+                                        <div class="row">
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Full Name <span>*</span></label>
+                                                    <input type="text" ng-model="firstName" placeholder="Full Name">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Phone <span>*</span></label>
+                                                    <input type="text" ng-model="contact1" placeholder="Phone">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Email address <span>*</span></label>
+                                                    <input type="email" ng-model="email" placeholder="Email Address">
+                                                </div>
+                                            </div>
+                                            <!-- Change Address Button -->
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <button type="button" ng-click="showAddressDropdown = !showAddressDropdown" class="tp-checkout-btn">
+                                                        Change Address
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Address Dropdown (only visible when showAddressDropdown is true) -->
+                                            <div class="col-md-12" ng-show="showAddressDropdown">
+                                                <div class="tp-checkout-input" ng-repeat="item in addressesList">
+                                                    <button type="button" class="btn btn-light w-100 text-start mb-2" ng-click="selectAddress(item)">
+                                                        {{item.Address}} - {{item.AddressFor}}
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Selected Address Fields -->
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Street address</label>
+                                                    <input type="text" ng-model="selectedAddress.Address" placeholder="House number and street name">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Country / Region</label>
+                                                    <input type="text" ng-value="(ListOFCountry | filter:{ CountryID: selectedAddress.Country })[0].CountryName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Town / City</label>
+                                                    <input type="text" ng-value="(ListOFCity | filter:{ CityID: selectedAddress.City })[0].CityName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>State / County</label>
+                                                    <input type="text" ng-value="(ListOFState | filter:{ StateID: selectedAddress.State })[0].StateName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Postcode ZIP</label>
+                                                    <input type="text" ng-model="selectedAddress.postal_code">
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+
+                        <!--Shipping Form-->
+                        <div class="tp-checkout-bill-area" ng-show="activeTab === 'shipping'">
+                            <h3 class="tp-checkout-bill-title">Shipping Details</h3>
+                            <div class="tp-checkout-bill-form">
+                                <form novalidate>
+                                    <div class="tp-checkout-bill-inner">
+                                        <div class="row">
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Full Name <span>*</span></label>
+                                                    <input type="text" ng-model="shipping.FullName" placeholder="Full Name">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Phone <span>*</span></label>
+                                                    <input type="text" ng-model="shipping.Phone" placeholder="Phone">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Email address <span>*</span></label>
+                                                    <input type="email" ng-model="shipping.Email" placeholder="Email Address">
+                                                </div>
+                                            </div>
+
+                                            <!-- Change Address Button -->
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <button type="button" ng-click="showShippingAddressDropdown = !showShippingAddressDropdown" class="tp-checkout-btn">
+                                                        Change Address
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Address Dropdown -->
+                                            <div class="col-md-12" ng-show="showShippingAddressDropdown">
+                                                <div class="tp-checkout-input" ng-repeat="item in addressesList">
+                                                    <button type="button" class="btn btn-light w-100 text-start mb-2" ng-click="selectShippingAddress(item)">
+                                                        {{item.Address}} - {{item.AddressFor}}
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Selected Address Fields -->
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Street address</label>
+                                                    <input type="text" ng-model="shippingAddress.Address" placeholder="House number and street name">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Country / Region</label>
+                                                    <input type="text" ng-value="(ListOFCountry | filter:{ CountryID: shippingAddress.Country })[0].CountryName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Town / City</label>
+                                                    <input type="text" ng-value="(ListOFCity | filter:{ CityID: shippingAddress.City })[0].CityName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>State / County</label>
+                                                    <input type="text" ng-value="(ListOFState | filter:{ StateID: shippingAddress.State })[0].StateName || ''">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Postcode ZIP</label>
+                                                    <input type="text" ng-model="shipping.postal_code">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="tp-checkout-input">
+                                                    <label>Order notes (optional)</label>
+                                                    <textarea ng-model="shipping.orderNotes" placeholder="Notes about your order..."></textarea>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Order Summary -->
+
+                    </div>
+
+
+
+                    <!-- Right Side: Order Summary -->
+                    <div class="col-lg-5">
+                        <div class="tp-checkout-place white-bg">
+                            <h3 class="tp-checkout-place-title">Your Order</h3>
+
+                            <div class="tp-order-info-list">
+                                <ul>
+                                    <li class="tp-order-info-list-header">
+                                        <h4>Product</h4>
+                                        <h4>Total</h4>
+                                    </li>
+
+                                    <!--<li class="tp-order-info-list-desc" ng-repeat="item in cartItems">
+                    <p>
+                        {{ item.ProductName }} <span> x {{ item.Quantity }}</span>
+                        <ul style="list-style: none; padding-left: 0; margin: 6px 0 0; font-size: 13px; color: #555; line-height: 1.5;">
+                            <li ng-if="item.ProductBottel"><strong>Bottle:</strong> {{ item.ProductBottel }}</li>-->
+                                    <!--<li ng-if="item.ProductPackaging"><strong>--><!--Packaging:--><!--</strong> {{ item.ProductPackaging }}</li>-->
+                                    <!--<li ng-if="item.selectProductPackaging"><strong>Selected Packaging:</strong> {{ item.selectProductPackaging }}</li>
+                                <li ng-if="item.ProductColorshade"><strong>Shade:</strong> {{ item.ProductColorshade }}</li>
+                            </ul>
+                        </p>
+                        <span>₹{{ item.Total_Price }}</span>
+                    </li>-->
+                                    <!-- Apply ng-repeat to the list item -->
+                                    <li class="tp-order-info-list-item d-flex justify-content-between align-items-start py-2"
+                                        style="border-bottom: 1px dashed #eee;"
+                                        ng-repeat="item in cartItems">
+
+                                        <!-- Left Column: Product Name & Details -->
+                                        <div class="tp-order-item-details me-3">
+                                            <!-- Margin to the right for spacing -->
+                                            <!-- Product Name (Bold, Uppercase) -->
+                                            <!-- Note: Quantity is NOT shown in the target image, so it's removed here.
+                            Add it back inside the <p> if needed: <span class="text-muted fw-normal"> × {{ item.Quantity }}</span> -->
+                                            <p class="mb-1" style="font-weight: 700; text-transform: uppercase; font-size: 1rem;">
+                                                {{ item.ProductName }} <span> x {{ item.Quantity }}</span>
+                                            </p>
+
+                                            <!-- Product Attributes/Variations -->
+                                            <!-- Using simple divs for stacking, styled to match the image -->
+                                            <div style="font-size: 0.9em; color: #555; line-height: 1.5;">
+                                                <div ng-if="item.selectProductPackaging">
+                                                    <!-- Label and Value on the same line -->
+                                                    <span style="color: #6c757d;">Selected Packaging:</span> {{ item.selectProductPackaging }}
+                                                </div>
+                                                <div ng-if="item.ProductColorshade">
+                                                    <span style="color: #6c757d;">Shade:</span> {{ item.ProductColorshade }}
+                                                </div>
+                                                <!-- Add other attributes like Bottle if needed, following the same pattern -->
+                                                <div ng-if="item.ProductBottel">
+                                                    <span style="color: #6c757d;">Bottle:</span> {{ item.ProductBottel }}
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Right Column: Price -->
+                                        <div class="tp-order-item-price text-end" style="white-space: nowrap; font-weight: 600; font-size: 1rem; color: #333;">
+                                            <!-- Match price style -->
+                                            <!-- Format price like target image (no decimals) -->
+                                            <span>{{ item.ProductSavePrice | currency:"₹":0 }}</span>
+                                        </div>
+
+                                    </li>
+                                    <!-- Subtotal row -->
+                                    <li class="tp-order-info-list-subtotal">
+                                        <span>Subtotal</span>
+                                        <span>₹{{ subTotal.toFixed(2) }}</span>
+                                    </li>
+
+                                    <!-- Item discount row (if applicable) -->
+                                    <li class="d-flex align-items-center justify-content-between mb-2" ng-show="totalItemDiscount > 0">
+                                        <span>Discount on MRP</span>
+                                        <span class="text-success">-₹{{ totalItemDiscount.toFixed(2) }}</span>
+                                    </li>
+
+                                    <!-- Coupon discount row -->
+                                    <li class="tp-cart-checkout-discount d-flex align-items-center justify-content-between"
+                                        style="border-bottom: 1px dashed #ddd; padding: 10px 0; margin-bottom: 10px;" ng-show="appliedCoupon.code">
+
+                                        <span class="tp-cart-checkout-discount-title">
+                                            Coupon Discount ({{ appliedCoupon.code }})
+                                        </span>
+
+                                        <span ng-if="appliedCoupon.CouponType.toLowerCase().trim() === 'fixedamount'"
+                                              class="tp-cart-checkout-discount-price text-success">
+                                            -{{ couponDiscountAmount | currency:"₹":2 }}
+                                        </span>
+
+                                        <span ng-if="appliedCoupon.CouponType.toLowerCase().trim() === 'percentage'"
+                                              class="tp-cart-checkout-discount-price text-success">
+                                            {{ couponDiscount }}
+                                        </span>
+                                    </li>
+
+                                    <li class="tp-order-info-list-shipping" id="shipping-options-section">
+                                        <span>Shipping</span>
+                                        <div class="tp-order-info-list-shipping-item d-flex flex-column align-items-end">
+
+                                            <!-- Loading Indicator -->
+                                            <span ng-if="isLoadingShipping" class="text-muted my-2">
+                                                <div class="spinner-border spinner-border-sm" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div> Loading options...
+                                            </span>
+
+                                            <!-- No Options Message -->
+                                            <span ng-if="!isLoadingShipping && shippingOptions.length === 0 && shippingAddress && shippingAddress.Country" class="text-danger my-2">
+                                                No shipping options found.
+                                            </span>
+                                            <span ng-if="!isLoadingShipping && shippingOptions.length === 0 && (!shippingAddress || !shippingAddress.Country)" class="text-muted my-2">
+                                                Select shipping address.
+                                            </span>
+
+                                            <!-- Dynamic Options using ng-repeat -->
+                                            <!-- Use $parent.selectedShippingOption for ng-model inside ng-repeat -->
+                                            <div ng-repeat="option in shippingOptions track by option.OptionName" ng-if="!isLoadingShipping && shippingOptions.length > 0" class="w-100 mb-1 text-end shipping-option-item">
+                                                <input type="radio"
+                                                       name="shippingOption"
+                                                       id="shipping"
+                                                       ng-value="option"
+                                                       ng-model="$parent.selectedShippingOption"
+                                                       ng-click="selectShippingOption(option)"
+                                                       class="form-check-input"
+                                                       style="margin-top: 0.3rem; float: left;" />
+
+                                                <label for="shipping_{{$index}}" class="ms-2 form-check-label" style="cursor: pointer; width: calc(100% - 25px); text-align: left; display: inline-block; vertical-align: top;">
+                                                    <!-- Label formatting -->
+                                                    {{option.OptionName}}
+                                                    <!-- Cost -->
+                                                    <strong ng-if="option.Cost > 0">: ₹{{option.Cost | number:2}}</strong>
+                                                    <strong ng-if="option.Cost <= 0" class="text-success"> (Free)</strong>
+                                                    <!-- Delivery Estimate -->
+                                                    <small ng-if="option.EstimatedDelivery" class="d-block text-muted ps-0">({{option.EstimatedDelivery}})</small> <!-- Removed padding -->
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <!-- Display Shipping Cost (if selected) -->
+                                    <li ng-if="selectedShippingOption">
+                                        <span>Shipping Cost</span>
+                                        <span><strong>₹{{shippingFee | number:2}}</strong></span>
+                                    </li>
+                                    <!-- ********************************* -->
+                                    <!-- END: Shipping Options Section     -->
+                                    <!-- ********************************* -->
+
+                                    <li class="tp-order-info-list-total">
+                                        <span>Total</span>
+                                        <span>₹{{  finalTotal.toFixed(2) }}</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- ✅ Terms & Conditions Section -->
+                            <div class="tp-checkout-agree">
+                                <div class="tp-checkout-option">
+                                    <input id="read_all" type="checkbox" ng-model="agreedToTerms">
+                                    <label for="read_all">I have read and agree to the website.</label>
+                                </div>
+
+                                <!-- ✅ Show terms error only when payment method is selected -->
+                                <div class="text-danger" ng-show="submitClicked && paymentMethod && !agreedToTerms" style="color: red;">
+                                    You must agree to the terms and conditions.
+                                </div>
+                            </div>
+
+                            <!-- ✅ Submit Button -->
+                            <div class="col-md-12">
+                                <p class="error" ng-show="InsertErrorMessage">{{ InsertErrorMessage }}</p>
+                            </div>
+                            <div class="tp-checkout-btn-wrapper">
+                                <button type="button" class="tp-checkout-btn w-100" ng-click="PlaceOrder(); console.log('PlaceOrder clicked!')">Place Order</button>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- checkout area end -->
+
+
+    </main>
+
+
+    <!-- footer area start -->
+
+    <div id="footer-top"></div>
+
+    <!-- footer area end -->
+    <!-- JS here -->
+
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <script src="assets/js/magnific-popup.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleButton = document.querySelector('.tp-checkout-login-form-reveal-btn');
+            const formContainer = document.getElementById('tpReturnCustomerLoginForm');
+
+            // Pehle form ko hide karne ke liye CSS set karo
+            formContainer.style.opacity = "0";
+            formContainer.style.display = "none";
+            formContainer.style.transition = "opacity 0.4s ease-in-out";
+
+            toggleButton.addEventListener("click", function () {
+                if (formContainer.style.display === "none") {
+                    formContainer.style.display = "block";
+                    setTimeout(() => {
+                        formContainer.style.opacity = "1";
+                    }, 10);
+                } else {
+                    formContainer.style.opacity = "0";
+                    setTimeout(() => {
+                        formContainer.style.display = "none";
+                    }, 400);
+                }
+            });
+        });
+
+    </script>
+    <!---Mega menu end-->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const couponRevealBtn = document.querySelector(".tp-checkout-coupon-form-reveal-btn");
+            const couponForm = document.getElementById("tpCheckoutCouponForm");
+            const couponInput = couponForm.querySelector("input");
+            const couponSubmitBtn = couponForm.querySelector("button");
+
+            // Initially hide the coupon form
+            couponForm.style.display = "none";
+
+            // Toggle coupon form visibility on button click
+            couponRevealBtn.addEventListener("click", function () {
+                if (couponForm.style.display === "none") {
+                    couponForm.style.display = "block";
+                } else {
+                    couponForm.style.display = "none";
+                }
+            });
+
+            // Handle coupon form submission
+            couponForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const couponCode = couponInput.value.trim();
+
+                if (couponCode === "") {
+                    alert("Please enter a coupon code.");
+                } else {
+                    alert(`Coupon code "${couponCode}" applied successfully!`);
+                    couponInput.value = ""; // Clear input after applying
+                }
+            });
+        });
+
+    </script>
+</body>
+
+
+</html>

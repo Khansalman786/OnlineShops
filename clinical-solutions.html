@@ -1,0 +1,572 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Brulon Group - Clinical Solutions</title>
+   <meta name="description"
+      content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+   <link rel="stylesheet" href="assets/css/loading.css">
+
+   <!-- CSS here -->
+   <link rel="stylesheet" href="assets/css/main.css">
+  
+
+   <script src="Scripts/angular.min.js"></script>
+   <script src="Scripts/angular-local-storage.js"></script>
+
+   <!-- Main Angular App Initialization -->
+   <script src="angular_script/app.js"></script>
+
+   <!-- Services (Services should load before controllers use them) -->
+   <script src="angular_script/services/ApiCallService.js"></script>
+
+   <script src="angular_script/services/StorageService.js"></script>
+   <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+   <script src="angular_script/directive/directive.js"></script>
+   <script src="angular_script/Controller/HeaderController.js"></script>
+   <script src="angular_script/Controller/indexController.js"></script>
+   <!-- Controllers (Controllers should be loaded last) -->
+
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</head>
+
+<body>
+
+
+
+   <!-- pre loader area start -->
+
+   <div id="loading">
+      <div id="loading-center">
+         <div id="loading-center-absolute">
+            <!-- loading content here -->
+            <div class="tp-preloader-content">
+               <div class="tp-preloader-logo">
+                  <div class="tp-preloader-circle">
+                     <svg width="190" height="190" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                        </circle>
+                        <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round"></circle>
+                     </svg>
+                  </div>
+                  <img src="assets/images/loader.png" alt="">
+               </div>
+               <h3 class="tp-preloader-title">Brulon Group</h3>
+               <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- pre loader area end -->
+
+     <!-- header area start -->
+   <!--<div ng-controller="HeaderController" ng-init="init()" ng-include="'include/header.html'" id="header-top"></div>-->
+   <div ng-controller="HeaderController" ng-init="init()">
+      <div ng-include="'include/header.html'"></div>
+   </div>
+   <!-- header area end -->
+
+
+   <!-- header area end -->
+
+   <main ng-controller="indexController" ng-init="init()">
+
+      <!-- slider area start -->
+
+      <section class="tp-clinical-banner-area p-relative z-index-1">
+         <div class="container-fluid">
+            <div class="row">
+               <div class="col-xl-12">
+                  <div class="tp-clinical-banner-thumb w-img">
+                     <img src="assets/images/banners/clinical-solutions1.jpg" alt="">
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+
+      <!-- slider area end -->
+
+
+
+      <!-- Clinical Solutions area start -->
+
+      <section class="tp-clinical-area white-bg pt-30 pb-0">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-xl-12">
+                  <div class="tp-section-title-wrapper-2 text-center mb-20 p-relative z-index-1">
+                  <div class="title-bg">
+                     <h3 class="tp-section-title-2">Clinical Solutions</h3>
+                   </div>
+                  </div>
+               </div>
+               <div class="col-xl-12">
+                  <div class="tp-clinical-slider p-relative z-index-1">
+
+                     <!-- <h3 class="tp-testimonial-section-title text-center">The Review Are In</h3> -->
+                     <div class="row justify-content-center">
+                        <div class="col-xl-9 col-lg-9 col-md-9">
+                           <div class="tp-clinical-content text-center">
+                              <p>They have a wide range of Teeth products and other materials. I specially admire the
+                                 Three Layer and Four Layer Teeth, because compared to what other companies are selling
+                                 for, their price is amost 30-40% less. I have to just inform my lab technician to use
+                                 Brulon Teeth, depending on my customer, and I get it. It has been almost 4 years since
+                                 I have been using their products.</p>
+                           </div>
+                        </div>
+                     </div>
+
+
+
+
+
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- Clinical Solutions area end -->
+
+
+
+      <!--Clinical Solutions banner area start -->
+
+      <section class="tp-clinical-category-area pt-30 pb-30">
+         <div class="container">
+    <div class="row">
+
+                                 <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/impression-materials-thumb.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Impression Materials
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+                                  <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/impression-materials-thumb.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Preventive Care
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+
+                                  <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/restorative-materials.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Restorative Materials
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+
+                                  <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/pediatrics.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Pediatrics
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+                                  <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/orthodontics.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Orthodontics
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+                                  <div class="col-xl-4 col-lg-4 col-sm-12">
+                                    <div class="tp-product-item transition-3 mb-25">
+                                       <div class="tp-product-thumb p-relative fix m-img">
+                                          <a href="#">
+                                          <img src="assets/images/clinical-solutions/impression-materials-thumb.jpg" alt="Brulon">
+                                          </a>
+                                       </div>
+                                       <!-- product content -->
+                                       <div class="tp-product-content2">
+                                         
+                                          <h3 class="tp-product-title2">
+                                             <a href="#">
+                                             Endodontics
+                                             </a>
+                                          </h3>
+
+                                           <div class="tp-product-category2">
+                                           Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.
+                                          </div>
+
+
+                                          <div class="tp-product-price-wrapper">
+                                          <a href="#" class="theme-btn btn-style-one bg-pink"><span class="btn-title">Alginates</span></a>
+                                          </div>
+                                          
+                                       </div>
+                                    </div>
+                                 </div>
+
+
+
+                              </div>
+         </div>
+      </section>
+
+      <!--Clinical Solutions banner area end -->
+
+
+
+
+      <!-- Clients Logos start -->
+
+        <section class="tp-featured-slider-area-clients fix pt-30 pb-0">
+         <div class="container-fluid">
+            <div class="row">
+
+               <div class="col-xl-12">
+                  <div class="tp-section-title-wrapper-2 text-center mb-0">
+                     <div class="title-bg">
+                     <h3 class="tp-section-title-2">Explore our range of Products</h3>
+                     </div>
+                  </div>
+               </div>
+
+               <div class="col-xl-12">
+                  <div class="tp-featured-slider-arrow-clients mb-5">
+
+                     <button class="tp-featured-slider-button-prev-clients">
+                        <i class="fa-regular fa-chevron-left"></i>
+                     </button>
+
+                     <button class="tp-featured-slider-button-next-clients">
+                        <i class="fa-regular fa-chevron-right"></i>
+                     </button>
+
+                  </div>
+               </div>
+
+               <div class="col-xl-12">
+                  <div class="tp-featured-slider-clients">
+                     <div class="tp-featured-slider-active-clients swiper-container">
+                        <div class="swiper-wrapper">
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-1.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-2.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-3.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-4.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-5.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-6.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-7.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-8.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-9.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-10.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-11.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-12.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="tp-featured-item-clients swiper-slide">
+                              <div class="tp-history-thumb-wrapper-clients">
+                                 <div class="tp-history-thumb-clients m-img">
+                                    <a href="#">
+                                       <img src="assets/images/range-products/product-13.png" alt="Client">
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+
+
+
+
+
+
+
+                        </div>
+                     </div>
+
+
+                  </div>
+               </div>
+            </div>
+
+         </div>
+
+      </section>
+
+      <!-- Clients Logos end -->
+
+
+
+
+
+
+   </main>
+
+
+   <!-- footer area start -->
+
+<div id="footer-top"></div>
+
+   <!-- footer area end -->
+
+
+
+   <!-- JS here -->
+   <script src="assets/js/vendor/jquery.js"></script>
+   <script src="assets/js/vendor/waypoints.js"></script>
+   <script src="assets/js/bootstrap-bundle.js"></script>
+   <script src="assets/js/meanmenu.js"></script>
+   <script src="assets/js/swiper-bundle.js"></script>
+   <script src="assets/js/slick.js"></script>
+   <script src="assets/js/range-slider.js"></script>
+   <script src="assets/js/magnific-popup.js"></script>
+   <script src="assets/js/nice-select.js"></script>
+   <script src="assets/js/purecounter.js"></script>
+   <script src="assets/js/countdown.js"></script>
+   <script src="assets/js/wow.js"></script>
+   <script src="assets/js/isotope-pkgd.js"></script>
+   <script src="assets/js/imagesloaded-pkgd.js"></script>
+   <script src="assets/js/ajax-form.js"></script>
+   <script src="assets/js/main.js"></script>
+   <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/modal-search.js"></script>
+   <script src="include/main.js"></script>
+
+   <script>
+      document.getElementById("getCurrentYear").innerHTML = new Date().getFullYear();
+   </script>
+
+   <!---Mega menu start-->
+   <link rel="stylesheet" href="assets/css/ruby-menu.css">
+   <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+   <link rel="stylesheet" href="assets/css/menu-style.css">
+   <script src="assets/js/menu-js.js"></script>
+   <script src="assets/js/menu-main.js"></script>
+   <!---Mega menu end-->
+</body>
+
+
+</html>

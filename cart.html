@@ -1,0 +1,460 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group</title>
+    <meta name="description"
+        content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="Scripts/angular.js"></script>
+
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+
+    <!-- Controllers (Controllers should be loaded last) -->
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/AddToCartController.js"></script>
+    <!--<script src="angular_script/Controller/RegisterController.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+
+    <!-- CSS here -->
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
+      <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+      <link rel="stylesheet" href="assets/css/slick.css">
+      <link rel="stylesheet" href="assets/css/magnific-popup.css">
+      <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+      <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+      <link rel="stylesheet" href="assets/css/spacing.css">
+
+      <link rel="stylesheet" href="assets/css/customize.css"> -->
+
+    <link rel="stylesheet" href="assets/css/main.css">
+
+</head>
+
+<body ng-init="init()">
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+    <!-- header area start -->
+
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+
+
+    <!-- header area end -->
+
+    <main class="productImageContainer" ng-controller="AddToCartController" ng-init="init()">
+
+        <!-- breadcrumb area start -->
+        <section class="breadcrumb__area include-bg pt-95 pb-50">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="breadcrumb__content p-relative z-index-1">
+                            <h3 class="breadcrumb__title">Shopping Cart{{txt}}</h3>
+                            <!-- <div class="breadcrumb__list">
+                                <span><a href="#">Home</a></span>
+                                <span>Shopping Cart</span>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- breadcrumb area end -->
+        <!-- cart area start -->
+        <section class="tp-cart-area pb-120">
+            <div class="container">
+                <div class="row shadow-lg py-4 px-3">
+                    <div class="col-xl-9 col-lg-8">
+                        <div class="tp-cart-list mb-25 mr-30">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="tp-cart-header-product">Product</th>
+                                        <th class="tp-cart-header-price">Price</th>
+                                        <th class="tp-cart-header-quantity">Quantity</th>
+                                        <th class="tp-cart-header-quantity">Total Price</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in cartItems">
+                                        <!-- img -->
+                                        <td class="tp-cart-img">
+                                            <a href=" ">
+                                                <img ng-src="http://localhost:44336/Content/Images/{{item.ProductLargimage}}"
+                                                    alt="" style="max-width: 70px;">
+                                            </a>
+                                        </td>
+
+                                        <!-- title -->
+                                        <td class="tp-cart-title">
+                                            <p style="font-weight: 600; display: block;">{{ item.ProductName }}</p>
+
+                                            <!-- Additional Product Info -->
+                                            <ul
+                                                style="list-style: none; padding-left: 0; margin: 6px 0 0; font-size: 13px; color: #555; line-height: 1.5;">
+                                                <li ng-if="item.ProductBottel"><strong>Bottle:</strong> {{
+                                                    item.ProductBottel }}</li>
+                                                <!--<li ng-if="item.ProductPackaging"><strong>--><!--Packaging:--><!--</strong> {{ item.ProductPackaging }}</li>-->
+                                                <li ng-if="item.selectProductPackaging"><strong>Selected
+                                                        Packaging:</strong> {{ item.selectProductPackaging }}</li>
+                                                <li ng-if="item.ProductColorshade"><strong>Shade:</strong> {{
+                                                    item.ProductColorshade }}</li>
+                                            </ul>
+                                        </td>
+
+                                        <!-- Unit Price (Fixed) -->
+                                        <td class="tp-cart-price">
+                                            <!-- Store unit price only once -->
+                                            <span style="display: none;" ng-if="!item.UnitPrice"
+                                                ng-init="item.UnitPrice = (item.ProductSavePrice > 0 ? item.ProductSavePrice : item.Price) / item.Quantity">
+                                            </span>
+
+                                            <!-- Display fixed unit price -->
+                                            <span style="font-weight: 500;">
+                                                ₹{{ item.UnitPrice | number:2 }}
+                                            </span>
+                                        </td>
+
+                                        <!-- Quantity Control -->
+                                        <td class="tp-cart-quantity">
+                                            <div class="tp-product-quantity mt-10 mb-10 d-flex align-items-center justify-content-center gap-2"
+                                                style="background: #f8f9fa; padding: 5px 10px; border-radius: 30px;">
+
+                                                <!-- Minus Button -->
+                                                <button type="button"
+                                                    class="btn btn-light border-0 p-0 d-flex align-items-center justify-content-center"
+                                                    ng-click="updateQuantity(item, -1)" ng-disabled="item.updating"
+                                                    style="width: 30px; height: 30px; border-radius: 50%;">
+                                                    <svg width="10" height="2" viewBox="0 0 10 2" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M1 1H9" stroke="currentColor" stroke-width="1.5"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+
+                                                <!-- Quantity Display -->
+                                                <span
+                                                    style="min-width: 30px; text-align: center; font-weight: 600; font-size: 16px;">
+                                                    {{ item.Quantity }}
+                                                </span>
+
+                                                <!-- Plus Button -->
+                                                <button type="button"
+                                                    class="btn btn-light border-0 p-0 d-flex align-items-center justify-content-center"
+                                                    ng-click="updateQuantity(item, 1)" ng-disabled="item.updating"
+                                                    style="width: 30px; height: 30px; border-radius: 50%;">
+                                                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5 1V9" stroke="currentColor" stroke-width="1.5"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M1 5H9" stroke="currentColor" stroke-width="1.5"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+
+                                                <!-- Spinner if updating -->
+                                                <span ng-show="item.updating" class="ms-2">
+                                                    <i class="fa fa-spinner fa-spin text-muted"></i>
+                                                </span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Total Price = Unit × Quantity -->
+                                        <td class="tp-cart-total-price">
+                                            <span style="font-weight: 600;">
+                                                ₹{{ (item.UnitPrice * item.Quantity) | number:2 }}
+                                            </span>
+                                        </td>
+
+
+                                        <!-- action -->
+                                        <td class="tp-cart-action">
+                                            <button class="tp-cart-action-btn" ng-click="removeFromCart(item)"
+                                                style="color: red; font-weight: 500;">
+                                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M9.53033 1.53033C9.82322 1.23744 9.82322 0.762563 9.53033 0.46967C9.23744 0.176777 8.76256 0.176777 8.46967 0.46967L5 3.93934L1.53033 0.46967C1.23744 0.176777 0.762563 0.176777 0.46967 0.46967C0.176777 0.762563 0.176777 1.23744 0.46967 1.53033L3.93934 5L0.46967 8.46967C0.176777 8.76256 0.176777 9.23744 0.46967 9.53033C0.762563 9.82322 1.23744 9.82322 1.53033 9.53033L5 6.06066L8.46967 9.53033C8.76256 9.82322 9.23744 9.82322 9.53033 9.53033C9.82322 9.23744 9.82322 8.76256 9.53033 8.46967L6.06066 5L9.53033 1.53033Z"
+                                                        fill="currentColor" />
+                                                </svg>
+                                                <span>Remove</span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty Cart Message -->
+                        <div class="text-center py-5" ng-show="!cartItems || cartItems.length === 0">
+                            <h4>Your Cart is Empty</h4>
+                            <p>Looks like you haven't added anything to your cart yet.</p>
+                            <a href="impression-materials-products.html" class="tp-btn">Continue Shopping</a>
+                            <!-- Link to products page -->
+                        </div>
+
+                        <div class="tp-cart-bottom" ng-show="!isLoadingCart && cartItems.length > 0">
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+
+                        <!-- ============================ -->
+                        <!-- COUPON SECTION MOVED HERE    -->
+                        <!-- ============================ -->
+                        <div class="tp-cart-coupon mb-20" ng-show="!isLoadingCart && cartItems.length > 0">
+                            <!-- Added mb-20 for spacing -->
+                            <form name="couponForm" ng-submit="applyCoupon()" novalidate>
+                                <div class="tp-cart-coupon-input-box">
+                                    <label for="couponCodeInput"
+                                        style="font-weight: 600; display: block; margin-bottom: 8px;">Have a
+                                        Coupon?</label> <!-- Changed Label -->
+                                    <div class="tp-cart-coupon-input d-flex align-items-center flex-wrap">
+                                        <input type="text" id="couponCodeInput" placeholder="Enter Coupon Code"
+                                            ng-model="couponCodeInput" class="me-2 mb-2"
+                                            ng-disabled="isLoadingCouponApply || appliedCoupon">
+
+                                        <!-- Apply Button -->
+                                        <a type="submit"
+                                            ng-disabled="isLoadingCouponApply || appliedCoupon || !couponCodeInput"
+                                            class="theme-btn btn-style-one bg-yellow me-2" style="font-size: 16px;">
+                                            <span ng-show="!isLoadingCouponApply" class="btn-title"><i
+                                                    class="fas fa-arrow-right me-1"></i>
+                                                Apply</span>
+                                            <span ng-show="isLoadingCouponApply" class="btn-title"><i
+                                                    class="fas fa-arrow-right me-1"></i>
+                                                Apply</span>
+                                        </a>
+
+                                        <!-- <button type="submit" class="tp-btn tp-btn-sm me-2 mb-2"
+                                            ng-disabled="isLoadingCouponApply || appliedCoupon || !couponCodeInput">
+
+                                            <span ng-show="!isLoadingCouponApply">Apply</span>
+                                            <span ng-show="isLoadingCouponApply">Applying...</span>
+                                        </button> -->
+
+                                        <!-- See Available Coupons Button -->
+                                        <a type="submit" ng-click="showAvailableCoupons()"
+                                            ng-disabled="isLoadingSeeCoupons" class="theme-btn btn-style-one bg-yellow"
+                                            style="font-size: 16px;">
+                                            <span class="btn-title">
+                                                See Coupons</span>
+                                        </a>
+                                        <!-- <a type="button" class="theme-btn btn-style-one bg-yellow"
+                                            ng-click="showAvailableCoupons()" ng-disabled="isLoadingSeeCoupons">
+                                            <span ng-show="isLoadingCouponApply" class="btn-title"><i
+                                                    class="fas fa-arrow-right me-1"></i>
+                                                See Coupons</span>
+
+                                        </a> -->
+                                        <!-- Optional: Maybe remove/restyle this button here -->
+                                        <!-- Remove Coupon Button -->
+                                        <button type="button" class="tp-btn tp-btn-danger tp-btn-sm mb-2"
+                                            ng-if="appliedCoupon" ng-click="removeCoupon()"
+                                            title="Remove Coupon {{appliedCoupon.code}}">
+
+                                            <i class="fa fa-times me-1"></i> Remove
+                                        </button>
+                                    </div>
+
+                                    <!-- Coupon Status Messages -->
+                                    <div class="coupon-status-messages mt-2">
+                                        <div class="coupon-error-message text-danger" ng-show="couponErrorMessage">
+                                            {{ couponErrorMessage }}
+                                        </div>
+                                        <!-- Success message is implicitly shown via the price breakdown now -->
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                        <!-- ============================ -->
+                        <!-- END OF MOVED COUPON SECTION -->
+                        <!-- ============================ -->
+                        <!-- Price Details Wrapper Starts Here -->
+                        <div class="tp-cart-checkout-wrapper">
+
+                            <!-- Section Header -->
+                            <h4 class="tp-cart-checkout-title mb-20 "
+                                style="font-weight: 500; border-bottom: 1px solid #eee; padding-bottom: 10px;">PRICE
+                                DETAILS</h4>
+
+                            <!-- Price Breakdown -->
+                            <div class="tp-cart-price-breakdown mb-3">
+                                <!-- Wrapper for breakdown items -->
+                                <!-- Item: Total MRP -->
+                                <!--<div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span>Total MRP</span>
+                                    <span>₹{{ finalTotal.toFixed(2) }}</span>
+                                </div>-->
+
+                                <!-- Item: Discount on MRP -->
+                                <div class="d-flex align-items-center justify-content-between mb-2"
+                                    ng-show="totalItemDiscount > 0">
+                                    <span>Discount on MRP</span>
+                                    <span class="text-success">-₹{{ totalItemDiscount.toFixed(2) }}</span>
+                                </div>
+
+                                <!-- Item: Coupon Discount -->
+                                <!--<div ng-show="appliedCoupon && couponDiscountAmount > 0" class="d-flex align-items-center justify-content-between mb-2">
+            <span>Coupon Discount <small class="text-muted">({{ appliedCoupon.code }})</small></span>
+            <span class="text-success">-{{ couponDiscountAmount | currency:"₹":2 }}</span>
+        </div>-->
+                                <!--** NEW: Coupon Discount Row **-->
+                                <div ng-show="appliedCoupon && couponDiscount > 0"
+                                    class="tp-cart-checkout-discount d-flex align-items-center justify-content-between"
+                                    style="border-bottom: 1px dashed #ddd; padding: 10px 0; margin-bottom: 10px;">
+                                    <span class="tp-cart-checkout-discount-title">Coupon Discount ({{ appliedCoupon.code
+                                        }})</span>
+                                    <!--Use currency filter for couponDiscount-->
+                                    <span class="tp-cart-checkout-discount-price text-success"
+                                        ng-if="appliedCoupon.CouponType.toLowerCase().trim()=='fixedamount'">-{{
+                                        couponDiscount | currency:"₹":2 }}</span>
+                                    <span class="tp-cart-checkout-discount-price text-success"
+                                        ng-if="appliedCoupon.CouponType.toLowerCase().trim()=='percentage'">{{
+                                        couponDiscount }} %</span>
+                                </div>
+                                <!--** END: Coupon Discount Row **-->
+                                <!-- Item: Platform Fee (Example) -->
+                                <!--<div class="d-flex align-items-center justify-content-between mb-2">
+            <span>Platform Fee <a href="#" title="Fee for using platform services" class="text ms-1" style="font-size: 0.8em; color:red">Know More</a></span>
+            <span ng-class="{'text-success': platformFee === 0}">
+                {{ platformFee > 0 ? (platformFee | currency:"₹":2) : 'FREE' }}
+            </span>
+        </div>-->
+                                <!-- Item: Shipping Fee (Example) -->
+                                <!--<div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span>Shipping Fee <a href="#" title="Fee for order delivery" class="text ms-1" style="font-size: 0.8em; color: red">Know More</a></span>
+                                    <span ng-class="{'text-success': shippingFee === 0}">
+                                        {{ shippingFee > 0 ? (shippingFee | currency:"₹":2) : 'FREE' }}
+                                    </span>
+                                </div>-->
+
+                            </div> <!-- End Price Breakdown -->
+                            <!-- Separator -->
+                            <hr style="border-top: 1px dashed #ccc; margin: 15px 0;">
+
+                            <!-- Total Amount Row -->
+                            <div class="tp-cart-checkout-total d-flex align-items-center justify-content-between">
+                                <span style="font-weight: 700;">Total Amount</span>
+                                <span style="font-weight: 700;">₹{{ finalTotal.toFixed(2) }}</span>
+                            </div>
+
+                            <!-- Savings Message -->
+                            <div class="text-center text-success mt-3" ng-show="totalSavings > 0"
+                                style="font-weight: 500; background-color: #e6ffed; padding: 8px; border-radius: 4px;">
+                                You will save {{ totalSavings | currency:"₹":0 }} on this order
+                            </div>
+
+                            <!-- Action Button -->
+                            <!--<div class="tp-cart-checkout-proceed mt-4">
+        <a href="checkout.html" class="tp-cart-checkout-btn w-100">Proceed to Checkout</a>
+    </div>-->
+                            <div class="tp-cart-checkout-proceed mt-4">
+                                <a type="button" ng-click="proceedToCheckout()"
+                                    class="theme-btn btn-style-one bg-yellow w-100">
+                                    <span class="btn-title">
+                                        Proceed to Checkout</span>
+                                </a>
+                                <!-- <button type="button" class="tp-cart-checkout-btn w-100"
+                                    ng-click="proceedToCheckout()">Proceed to Checkout</button> -->
+                            </div>
+
+                        </div> <!-- End tp-cart-checkout-wrapper -->
+                    </div> <!-- End Price Details Column -->
+
+
+
+
+
+                </div>
+            </div>
+
+        </section>
+        <!-- cart area end -->
+
+    </main>
+
+
+    <!-- footer area start -->
+
+    <div id="footer-top"></div>
+
+    <!-- footer area end -->
+    <!-- JS here -->
+
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <script src="assets/js/magnific-popup.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+    <!---Mega menu end-->
+</body>
+
+
+</html>

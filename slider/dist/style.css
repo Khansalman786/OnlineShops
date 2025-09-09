@@ -1,0 +1,142 @@
+html,
+body {
+    position: relative;
+    height: 100%;
+}
+
+body {
+    background: #eee;
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: top;
+}
+
+    .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+body {
+    background: #000;
+    color: #000;
+}
+
+.swiper {
+    width: 100%;
+    height: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.swiper-slide {
+    background-size: cover;
+    background-position: center;
+}
+
+.mySwiper2 {
+    height: 80%;
+    width: 100%;
+}
+
+.mySwiper {
+    /*height: 20%;*/
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+
+    .mySwiper .swiper-slide {
+        width: 25%;
+        height: 100%;
+        opacity: 0.4;
+    }
+
+    .mySwiper .swiper-slide-thumb-active {
+        opacity: 1;
+    }
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 600px;
+    object-fit: contain;
+}
+
+.swiper-button-next:after {
+    font-family: swiper-icons;
+    /* font-size: var(--swiper-navigation-size); */
+    font-size: 16px;
+    text-transform: none !important;
+    /*letter-spacing: 0;*/
+    font-variant: initial;
+    line-height: 30px;
+    background: #000;
+    padding: 10px 16px !important;
+    border-radius: 50% !important;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    right: 20px;
+    text-align: center;
+}
+
+
+.swiper-button-prev:after {
+    font-family: swiper-icons;
+    /* font-size: var(--swiper-navigation-size); */
+    font-size: 16px;
+    text-transform: none !important;
+    /*letter-spacing: 0;*/
+    font-variant: initial;
+    line-height: 30px;
+    background: #000;
+    padding: 10px 16px !important;
+    border-radius: 50% !important;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 20px;
+    text-align: center;
+}
+
+
+
+.swiper-slide-thum-img {
+    width: 200px !important;
+    height: 150px !important;
+    object-fit: contain;
+}
+
+
+
+/*input[type=checkbox] {
+    display: none;
+}
+
+.swiper-slide img {
+    margin: 100px;
+    transition: transform 0.25s ease;
+    cursor: zoom-in;
+}
+
+input[type=checkbox]:checked ~ label > img {
+    transform: scale(2);
+    cursor: zoom-out;
+}*/

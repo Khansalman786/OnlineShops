@@ -1,0 +1,1451 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon" ng-controller="ProductController">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group - Impression Materials</title>
+    <meta name="description"
+        content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="Scripts/angular.js"></script>
+
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+
+    <!-- Controllers (Controllers should be loaded last) -->
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/ProductController.js"></script>
+
+    <!--<script src="angular_script/Controller/RegisterController.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/loading.css">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <!-- <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="assets/css/slick.css"> -->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+    <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+    <link rel="stylesheet" href="assets/css/spacing.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/customize.css">
+    <link rel="stylesheet" href="assets/css/inner-main.css">
+    <link rel="stylesheet" href="assets/css/epitome-hypoklin.css">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- then your tooltipInit script -->
+    <!-- <link rel="stylesheet" href="assets/css/price-range.css"> -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/elevatezoom/3.0.8/jquery.elevatezoom.min.js"></script>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+
+    <style>
+        /* MAIN IMAGE SWIPER */
+        .myMainImageSwiper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 15px !important;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .myMainImageSwiper .swiper-slide {
+            background-color: #fff;
+        }
+
+        .myMainImageSwiper .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: 1px solid #dedede;
+            border-radius: 15px;
+        }
+
+        /* THUMBNAIL SWIPER */
+        .myThumbnailSwiper {
+            position: relative;
+            padding: 0 30px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .myThumbnailSwiper .swiper-wrapper {
+            display: flex;
+        }
+
+        .myThumbnailSwiper .swiper-slide {
+            flex-shrink: 0;
+            width: auto;
+        }
+
+        .myThumbnailSwiper button {
+            border: 2px solid #dedede;
+            border-radius: 6px;
+            background: none;
+            cursor: pointer;
+            padding: 5px;
+            display: block;
+            margin: 0px 5px 0px 0px;
+        }
+
+        .myThumbnailSwiper button.active {
+            border-color: #e9262d;
+        }
+
+        /* THUMBNAIL ARROWS */
+        .myThumbnailSwiper .swiper-button-next,
+        .myThumbnailSwiper .swiper-button-prev {
+            color: #333;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+        }
+
+        .myThumbnailSwiper .swiper-button-prev {
+            left: 0;
+        }
+
+        .myThumbnailSwiper .swiper-button-next {
+            right: 0;
+        }
+
+        .myThumbnailSwiper .swiper-button-next::after,
+        .myThumbnailSwiper .swiper-button-prev::after {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+
+        .qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #dcdcdc;
+            overflow: hidden;
+            height: 44px;
+            background: #fff;
+            margin: 10px;
+        }
+
+        .qty__btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .qty__btn:focus-visible,
+        .qty__input:focus-visible {
+            outline: 2px solid #4c9ffe;
+            outline-offset: 2px;
+        }
+
+        .qty__btn:hover {
+            background: #f6f6f6;
+        }
+
+        .qty__input {
+            width: 64px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            height: 100%;
+            padding: 0 6px;
+            /* -moz-appearance: textfield; */
+        }
+
+        .qty__input::-webkit-outer-spin-button,
+        .qty__input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+
+        .qty.is-disabled,
+        .qty.is-disabled * {
+            cursor: not-allowed !important;
+        }
+
+        .qty.is-disabled {
+            opacity: 0.6;
+        }
+    </style>
+
+
+    <style>
+        .accordion-item {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .accordion-header {
+            font-weight: 400;
+            padding: 1rem;
+            cursor: pointer;
+            background-color: #f7f7f7;
+            position: relative;
+            /* Needed for positioning the arrow */
+        }
+
+        .accordion-content {
+            /* This is correct - no display:none */
+            padding: 1rem;
+        }
+
+        /* --- NEW CSS FOR THE ARROW --- */
+        .accordion-header::after {
+            content: '▼';
+            /* You can also use a Font Awesome icon here */
+            font-size: 0.8em;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .accordion-header.active::after {
+            transform: translateY(-50%) rotate(180deg);
+            /* Flip the arrow when active */
+        }
+    </style>
+
+
+</head>
+
+<body ng-init="init()">
+
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round">
+                                </circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+    <!-- back to top start -->
+    <div class="back-to-top-wrapper">
+        <button id="back_to_top" type="button" class="back-to-top-btn">
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 6L6 1L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+    <!-- back to top end -->
+    <!-- offcanvas area start -->
+    <!-- Offcanvas Menu Start -->
+
+    <!-- Offcanvas Menu End -->
+
+
+    <!-- offcanvas area end -->
+
+    <div class="body-overlay"></div>
+    <!-- Bottom mobile menu area start -->
+    <div id="tp-bottom-menu-sticky" class="tp-mobile-menu d-lg-none">
+        <div class="container">
+            <div class="row row-cols-4">
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <button class="tp-mobile-item-btn tp-search-open-btn">
+                            <i class="flaticon-search-1"></i>
+                            <span>Search</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <a href="#" class="tp-mobile-item-btn">
+                            <i class="flaticon-love"></i>
+                            <span>Wishlist</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <a href="#" class="tp-mobile-item-btn">
+                            <i class="flaticon-user"></i>
+                            <span>Account</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="tp-mobile-item text-center">
+                        <button class="tp-mobile-item-btn tp-offcanvas-open-btn">
+                            <i class="flaticon-menu-1"></i>
+                            <span>Menu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom mobile menu area end -->
+    <!-- search area start -->
+    <section class="tp-search-area tp-search-style-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="tp-search-form">
+                        <div class="tp-search-close text-center mb-20">
+                            <button class="tp-search-close-btn tp-search-close-btn"></button>
+                        </div>
+                        <form action="#">
+                            <div class="tp-search-input mb-10">
+                                <input type="text" placeholder="Search...">
+                                <button type="submit"><i class="flaticon-search-1"></i></button>
+                            </div>
+                            <!-- <div class="tp-search-category">
+                                  <span>Search by : </span>
+                                  <a href="#">Men, </a>
+                                  <a href="#">Women, </a>
+                                  <a href="#">Children, </a>
+                                  <a href="#">Shirt, </a>
+                                  <a href="#">Demin</a>
+                               </div> -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- search area end -->
+    <!-- cart mini area start -->
+    <div class="cartmini__area cartmini__style-darkRed">
+        <div class="cartmini__wrapper d-flex justify-content-between flex-column">
+            <div class="cartmini__top-wrapper">
+                <div class="cartmini__top p-relative">
+                    <div class="cartmini__top-title">
+                        <h4>My Cart</h4>
+                    </div>
+                    <div class="cartmini__close">
+                        <button type="button" class="cartmini__close-btn cartmini-close-btn">
+                            <i class="fal fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- <div class="cartmini__shipping">
+                      <p> Free Shipping for all orders over <span>$60</span></p>
+                      <div class="progress">
+                         <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" data-width="70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                       </div>
+                     </div> -->
+                <div class="cartmini__widget">
+                    <div class="cartmini__widget-item">
+                        <div class="cartmini__thumb">
+                            <a href="#">
+                                <img src="assets/images/favourites/1.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="cartmini__content">
+                            <h5 class="cartmini__title"><a href="#">Epitome ZincoCem X</a></h5>
+                            <div class="cartmini__price-wrapper">
+                                <span class="cartmini__price"><i class="fa-regular fa-inr"></i> 2,500</span>
+                                <span class="cartmini__quantity">x2</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cartmini__del"><i class="fa-regular fa-xmark"></i></a>
+                    </div>
+
+                    <div class="cartmini__widget-item">
+                        <div class="cartmini__thumb">
+                            <a href="#">
+                                <img src="assets/images/favourites/2.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="cartmini__content">
+                            <h5 class="cartmini__title"><a href="#">Pro GelMak</a></h5>
+                            <div class="cartmini__price-wrapper">
+                                <span class="cartmini__price"><i class="fa-regular fa-inr"></i> 2,500</span>
+                                <span class="cartmini__quantity">x1</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cartmini__del"><i class="fa-regular fa-xmark"></i></a>
+                    </div>
+
+
+                </div>
+                <!-- for wp -->
+                <!-- if no item in cart -->
+                <div class="cartmini__empty text-center d-none">
+                    <img src="assets/img/product/cartmini/empty-cart.png" alt="">
+                    <p>Your Cart is empty</p>
+                    <a href="#" class="tp-btn">Go to Shop</a>
+                </div>
+            </div>
+            <div class="cartmini__checkout">
+                <div class="cartmini__checkout-title mb-30">
+                    <h4>Subtotal:</h4>
+                    <span><i class="fa-regular fa-inr"></i> 7,500</span>
+                </div>
+                <div class="cartmini__checkout-btn">
+                    <a href="#" class="tp-btn mb-10 w-100"> view cart</a>
+                    <a href="#" class="tp-btn tp-btn-border w-100"> checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- header area start -->
+    <!--<div ng-controller="HeaderController" ng-init="init()" ng-include="'include/header.html'" id="header-top"></div>-->
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+    <!-- header area end -->
+    <!-- header area end -->
+
+    <main>
+
+        <section class="breadcrumb__area include-bg pt-20 pb-20">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="breadcrumb__content p-relative z-index-1">
+                            <!--<h3 class="breadcrumb__title" ng-bind="breadcrumb.productName || 'Loading...'"></h3>-->
+
+                            <div class="breadcrumb__list">
+                                <span><a href="index.html">Home</a></span>
+
+                                <!-- Dynamic Category Link -->
+                                <!-- Use ng-if to only show link if categoryId exists -->
+                                <span ng-if="breadcrumb.categoryId">
+                                    <a ng-href="impression-materials-products.html?categoryId={{breadcrumb.categoryId}}"
+                                        ng-bind="getCategoryNameById(breadcrumb.categoryId) || 'Loading...'">
+                                        <!-- Shows ID briefly or 'Loading...' until name resolves -->
+                                    </a>
+                                </span>
+                                <!-- Fallback if no category ID -->
+                                <span ng-if="!breadcrumb.categoryId && breadcrumb.productName !== 'Loading...'">
+                                    <span>Category Error</span> <!-- Or some other indicator -->
+                                </span>
+
+
+                                <!-- Dynamic SubCategory Link (conditional) -->
+                                <!-- Only show if subCategoryId exists AND the name lookup is successful -->
+                                <span
+                                    ng-if="breadcrumb.subCategoryId && getSubCategoryNameById(breadcrumb.categoryId, breadcrumb.subCategoryId)">
+                                    <a ng-href="impression-materials-products.html?categoryId={{breadcrumb.categoryId}}&subCategoryId={{breadcrumb.subCategoryId}}"
+                                        ng-bind="getSubCategoryNameById(breadcrumb.categoryId, breadcrumb.subCategoryId)">
+                                    </a>
+                                </span>
+
+                                <!-- Current Product Name (not a link) -->
+                                <span ng-bind="breadcrumb.productName || 'Loading...'"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rest of your HTML file, including where the controller is attached (ng-controller="ProductController") -->
+        <!-- breadcrumb area end -->
+        <!-- product details area start -->
+
+        <section class="tp-product-details-area" ng-repeat="data in ProductList">
+            <div class="tp-product-details-top pb-60">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="tp-product-details-thumb-wrapper tp-tab" ng-if="ProductList.length > 0">
+
+                                <!-- MAIN IMAGE SWIPER -->
+                                <div class="tab-content m-img mb-3 swiper myMainImageSwiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide"
+                                            ng-repeat="img in [ProductList[0].ProductLargimage].concat(getSmallImagesArray()) track by $index">
+                                            <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ img }}"
+                                                alt="Product Image" onerror="this.src='/assets/no-image.png'">
+                                        </div>
+                                    </div>
+                                    <div class="swiper-button-next"></div>
+                                    <div class="swiper-button-prev"></div>
+
+                                    <div class="swiper-pagination"></div>
+                                </div>
+
+                                <!-- THUMBNAIL SWIPER -->
+                                <div class="myThumbnailSwiper swiper">
+                                    <div class="swiper-wrapper">
+                                        <!-- First Thumbnail -->
+                                        <div class="swiper-slide">
+                                            <button ng-class="{'active': mainImage === ProductList[0].ProductLargimage}"
+                                                ng-click="updateSwiper(ProductList[0].ProductLargimage, 0)">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ ProductList[0].ProductLargimage }}"
+                                                    alt="Thumbnail" style="width:60px; height:80px;"
+                                                    onerror="this.src='/assets/no-image.png'">
+                                            </button>
+                                        </div>
+                                        <!-- Other Thumbnails -->
+                                        <div class="swiper-slide"
+                                            ng-repeat="image in getSmallImagesArray() track by $index">
+                                            <button ng-class="{'active': mainImage === image}"
+                                                ng-click="updateSwiper(image, $index + 1)">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ image }}"
+                                                    alt="Thumbnail" style="width:60px; height:80px;"
+                                                    onerror="this.src='/assets/no-image.png'">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!--<div class="swiper-button-next thumb-next"></div>
+            <div class="swiper-button-prev thumb-prev"></div>-->
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <!-- col end -->
+
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="tp-product-details-wrapper">
+                                <div class="row">
+                                    <div class="col-xl-9 col-lg-9">
+
+
+                                        <!-- <div class="tp-product-details-category">
+                                            <span>{{currentProductCode}}</span>
+                                        </div> -->
+                                        <div class="tp-product-details-category">
+                                            <span class="product-name">{{data.BrandName}}</span>
+                                        </div>
+                                        <h3 class="tp-product-details-title mt22-2 ">{{data.ProductTitle}}</h3>
+                                        <div class="tp-product-details-category">
+                                            <span>{{data.ProductName}}</span>
+                                        </div>
+                                        <!--<p>Sodium Hypochlorite Solution For Root Canal Irrigation</p>-->
+                                    </div>
+
+                                    <!-- Share Button Section (Keep this structure) -->
+                                    <div class="col-xl-3 col-lg-3">
+                                        <div class="share-wrapper">
+                                            <!-- This div needs the 'share' class for the JS -->
+                                            <div class="d-flex align-items-center gap-2 share" style="cursor: pointer;">
+                                                <!-- Use Font Awesome Pro icons -->
+                                                <i class="fa-solid fa-share-alt mt-md-2"
+                                                    ng-click="openSearchModal()"></i>
+                                                <!-- Example: Use solid icon -->
+                                                <span class="mt-2">Share</span>
+                                            </div>
+                                            <!-- This ul needs the 'social' class for the JS & CSS -->
+                                            <ul class="social">
+                                                <li>
+                                                    <a href="#" target="_blank" title="Facebook">
+                                                        <i class="fa-brands fa-facebook-f facebook"></i>
+                                                        <!-- FA Pro Brand icon -->
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" target="_blank" title="WhatsApp">
+                                                        <!-- Corrected icon and removed potentially confusing 'twitter' class -->
+                                                        <i class="fa-brands fa-whatsapp whatsapp"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <!-- Add an ID here for easy targeting with jQuery -->
+                                                    <a href="#" id="copy-link-action" title="Copy Link">
+                                                        <i class="fa fa-link"></i>
+                                                        <span class="copy-feedback">Copied!</span>
+                                                    </a>
+                                                </li>
+
+                                                <!--<li>
+                                                    <a href="#" target="_blank" title="Twitter">
+                                                        <i class="fa-brands fa-twitter twitter"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" target="_blank" title="LinkedIn">
+                                                        <i class="fa-brands fa-linkedin-in linkedin"></i>
+                                                    </a>
+                                                </li>-->
+                                                <!-- Add other icons as needed using fa-brands or fa-solid/fa-regular -->
+                                                <!-- Example:
+                                                <li><a href="#" target="_blank" title="google"><i class="fa-brands fa-google-plus-g google"></i></a></li>
+                                                -->
+                                            </ul>
+                                            <!-- Optional: Add the close icon if your style.css requires it -->
+                                            <!-- <i class="fa-solid fa-times close-icon"></i> -->
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="tp-product-details-price-wrapper mb-20 mt-2"
+                                    ng-if="allowed && ProductList[0]">
+
+                                    <!-- Display logic for Type1 products -->
+                                    <div ng-if="ProductList[0].ProductType === 'Type1'">
+                                        <span class="tp-product-details-price new-price mt-2"
+                                            ng-if="currentDisplayPrice !== null" style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            {{currentDisplayPrice | currency:''}}
+                                        </span>
+                                        <!-- Optional: Show a message or default price if currentDisplayPrice is null but should have a value -->
+                                        <span
+                                            ng-if="ProductList[0] && currentDisplayPrice === null && availableCapacities.length > 0"
+                                            style="font-size: 1.5em; color: #777;">
+                                            <!-- Select a capacity to see price -->
+                                        </span>
+                                        <span
+                                            ng-if="ProductList[0] && currentDisplayPrice === null && availableCapacities.length === 0 && ProductList[0].Price"
+                                            style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            <!-- Fallback to general price if no capacities -->
+                                            {{ProductList[0].Price | currency:''}}
+                                        </span>
+                                    </div>
+
+                                    <!-- Display logic for OTHER product types (can include discounts) -->
+                                    <div ng-if="ProductList[0].ProductType !== 'Type1'">
+                                        <!-- ... (your existing discount display logic for non-Type1) ... -->
+                                        <span class="tp-product-details-price old-price"
+                                            ng-if="ProductList[0].DiscountPercent > 0 && (parseFloat(ProductList[0].Price) > parseFloat(ProductList[0].ProductSavePrice))"
+                                            style="text-decoration: line-through; color: #999; font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            {{ProductList[0].Price | currency:''}}
+                                        </span>
+                                        <span class="tp-product-details-price new-price mt-2" style="font-size: 1.5em;">
+                                            <i class="fa-regular fa-inr"></i>
+                                            <span
+                                                ng-if="ProductList[0].DiscountPercent > 0">{{ProductList[0].ProductSavePrice
+                                                | currency:''}}</span>
+                                            <span ng-if="!(ProductList[0].DiscountPercent > 0)">{{ProductList[0].Price |
+                                                currency:''}}</span>
+                                        </span>
+                                        <span class="tp-product-details-price discount-percent"
+                                            ng-if="ProductList[0].DiscountPercent > 0 && (parseFloat(ProductList[0].Price) > parseFloat(ProductList[0].ProductSavePrice))"
+                                            style="color: #28a745; margin-left: 8px;">
+                                            ({{ProductList[0].DiscountPercent}}% off)
+                                        </span>
+                                    </div>
+                                </div>
+
+
+                                <!-- actions -->
+
+                                <div class="tp-product-details-action-wrapper">
+
+                                    <div class="tp-product-details-action-item-wrapper align-items-center">
+
+
+                                        <div class="col-xl-6 col-sm-6">
+                                            <!-- ... inside your Type1 product display logic ... -->
+                                            <div
+                                                ng-if="ProductList[0].ProductType === 'Type1' && availableCapacities.length > 0">
+                                                <div class="tp-product-capacity mb-20">
+                                                    <label for="bottleCapacitySelect">Selected</label>
+                                                    <select class="custom-dropdown" id="bottle"
+                                                        ng-model="selectedCapacity"
+                                                        ng-options="capacity for capacity in availableCapacities track by capacity"
+                                                        onchange="angular.element(this).scope().handleCapacityChangeManually(this.value)">
+                                                        <!-- ^^ CRITICAL CHANGE: Added onchange event -->
+                                                        <option value="" ng-if="!selectedCapacity" disabled>-- Select --
+                                                        </option>
+                                                    </select>
+
+                                                </div>
+                                            </div>
+                                            <!-- ... existing HTML ... -->
+                                            <div
+                                                ng-if="ProductList[0].ProductType === 'Type1' && availableCapacities.length === 0">
+                                                <!-- Optional: Message if Type1 but no capacities defined -->
+                                                <p>Capacity information not available.</p>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="tp-product-details-action-wrapper">
+                                            <!--<h3 class="tp-product-details-action-title">Qty.</h3>-->
+                                            <div
+                                                class="tp-product-details-action-item-wrapper  flex-md-row flex-column align-items-center gap-3">
+                                                <div class="row">
+                                                    <!-- India-only buttons & quantity -->
+                                                    <div>
+                                                        <div class="row align-items-end">
+                                                            <!-- Qty Column -->
+                                                            <div class="col-md-4 col-sm-6">
+                                                                <h3 class="tp-product-details-action-title">Qty.</h3>
+                                                                <div
+                                                                    class="tp-product-details-quantity dropdown-selction">
+                                                                    <div class="tp-product-quantity mb-15">
+                                                                        <!-- <select class="custom-dropdown form-select" ng-init="selectedQuantity=1" id="quantity">
+                                                                            <option ng-repeat="n in [1,2,3,4,5,6,7,8,9,10]" value="{{n}}">{{n}}</option>
+                                                                        </select> -->
+                                                                        <!-- Quantity Selector 1 -->
+                                                                        <div class="qty" data-qty>
+                                                                            <button type="button" class="qty__btn"
+                                                                                data-qty-minus
+                                                                                aria-label="Decrease quantity">−</button>
+                                                                            <input type="number" class="qty__input"
+                                                                                value="1" min="1" max="99" step="1"
+                                                                                inputmode="numeric" />
+                                                                            <button type="button" class="qty__btn"
+                                                                                data-qty-plus
+                                                                                aria-label="Increase quantity">+</button>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Add to Bag Button -->
+                                                            <div class="col-md-4 col-sm-6">
+                                                                <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                                                    <button
+                                                                        class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                        ng-click="addToCart()">
+                                                                        <span class="me-2 mt-1">
+                                                                            <i class="fa fa-shopping-bag"></i>
+                                                                        </span>
+                                                                        Add To Cart
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Add to Wishlist Button -->
+                                                            <div class="col-md-4 col-sm-6">
+                                                                <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                                                    <button
+                                                                        class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                        ng-click="addToWishList()">
+                                                                        <span class="me-2 mt-1">
+                                                                            <i class="fa fa-shopping-bag"></i>
+                                                                        </span>
+                                                                        Buy Now
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Always visible - Request for Quote -->
+                                                    <!-- <div class="col-md-4 mt-2">
+                                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                                            <button class="tp-product-details-add-to-cart-btn w-100 bg-bag"
+                                                                    ng-click="checkQuoteAccess()">
+                                                                <span>Request For Quote</span>
+                                                            </button>
+                                                        </div>
+                                                    </div> -->
+                                                </div>
+                                            </div>
+                                            <!-- <button class="tp-product-details-buy-now-btn w-100">Buy Now</button> -->
+                                        </div>
+
+                                    </div>
+                                    <!-- <button class="tp-product-details-buy-now-btn w-100">Buy Now</button> -->
+                                    <div class="tp-product-details-action-sm d-flex flex-wrap text-center gap-4 mt-3">
+                                        <div ng-repeat="tooltip in TooltipList | filter:{ ProductCode: data.Productcode } track by tooltip.TooltipID"
+                                            data-bs-toggle="tooltip" title="{{tooltip.TooltipText}}"
+                                            ng-init="$last && tooltipInit(true)">
+
+                                            <div class="product-details-logo">
+                                                <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{ tooltip.TooltipIcon }}"
+                                                    alt="{{ tooltip.TooltipText }}" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+
+                                <!---Download Button Start-->
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <p class="tp-product-details-title-small-heading">Downloads</p>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                IFU
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                MSDS
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="tp-product-details-add-to-cart w-100 mb-15">
+                                            <div class="tp-product-details-downloads w-100 bg-bag">
+                                                Brochure
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                </div>
+
+                                <!---Download Button End-->
+
+
+                                <div class="accordion">
+                                    <div class="accordion-item">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header" ng-click="toggleAccordion('description')"
+                                            ng-class="{ 'active': accordion.description }">
+                                            Product Description
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.description"
+                                            ng-bind-html="trustHTML(data.ProductDescription)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" ng-if="data.DirectionToUse">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header" ng-click="toggleAccordion('directions')"
+                                            ng-class="{ 'active': accordion.directions }">
+                                            Direction To Use
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.directions"
+                                            ng-bind-html="trustHTML(data.DirectionToUse)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" ng-if="data.AdditionalInfo">
+                                        <!-- Use toggleAccordion function and add ng-class -->
+                                        <div class="accordion-header" ng-click="toggleAccordion('additionalInfo')"
+                                            ng-class="{ 'active': accordion.additionalInfo }">
+                                            Additional Info
+                                        </div>
+                                        <div class="accordion-content" ng-show="accordion.additionalInfo"
+                                            ng-bind-html="trustHTML(data.AdditionalInfo)">
+                                            <!-- Content will be shown/hidden by Angular -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Review Section Start -->
+            <!-- <div class="tp-product-review-area pt-60 pb-60">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="tp-product-review-wrapper">
+                                <div class="tp-product-review-top d-flex justify-content-between align-items-start align-items-md-start flex-column flex-md-row gap-3 mb-40">
+                                    <div class="tp-product-review-title-wrapper ">
+                                        <div class="title-bg mb-20">
+                                        <h3 class="tp-product-review-title tp-section-title-2">
+                                            Reviews ({{ totalReviews || 0 }})
+                                        </h3>
+                                        </div>
+
+                                        <div class="tp-product-details-rating-wrapper d-flex align-items-center mt-10"
+                                             ng-if="totalReviews > 0">
+                                            <div class="tp-product-details-rating review-rating-stars">
+                                                <span ng-repeat="star in getStarsArray(averageRating) track by $index">
+                                                    <i ng-class="{
+                  'fas fa-star': star === 1,
+                  'fas fa-star-half-alt': star === 0.5,
+                  'far fa-star': star === 0
+               }"></i>
+                                                </span>
+                                            </div>
+                                            <div class="tp-product-details-reviews ms-2">
+                                                <span>({{ averageRating | number:1 }} Average Rating)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tp-product-review-add-btn  w-md-auto text-start text-md-end">
+                                        <button type="button" class="tp-btn tp-btn-border w-100 w-md-auto"
+                                                ng-click="toggleReviewForm()">
+                                            <i class="fa-regular fa-pen-to-square"></i> Write a Review
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="tp-product-review-form" ng-show="showReviewForm">
+                                    <h4 class="tp-product-review-form-title mb-20">Write Your Review</h4>
+                                    <form name="reviewForm" ng-submit="submitReview(reviewForm)">
+
+                                        <div class="tp-product-review-form-rating mb-20">
+                                            <label>Your Rating *</label>
+                                            <div class="review-form-rating">
+                                                <i ng-repeat="i in [1, 2, 3, 4, 5]" class="fa-regular fa-star"
+                                                   ng-class="{'fas': i <= (currentRatingHover || newReview.Rating), 'far': i > (currentRatingHover || newReview.Rating)}"
+                                                   ng-click="setRating(i)" ng-mouseover="hoverRating(i)"
+                                                   ng-mouseleave="resetHoverRating()"></i>
+                                                <input type="hidden" ng-model="newReview.Rating" required>
+
+                                            </div>
+                                            <span ng-show="reviewForm.submitted && !newReview.Rating"
+                                                  style="color: red; font-size: 0.8em;">Rating is required.</span>
+                                        </div>
+
+
+                                        <div class="profile__input-box mb-20">
+                                            <div class="profile__input">
+                                                <label for="reviewTitle">Review Title</label>
+                                                <input type="text" id="reviewTitle"
+                                                       placeholder="Enter review title (optional)"
+                                                       ng-model="newReview.ReviewTitle">
+                                                <span><i class="fa-regular fa-pen"></i></span>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="profile__input-box mb-20">
+                                            <div class="profile__input">
+                                                <label for="reviewComment">Your Review *</label>
+                                                <textarea id="reviewComment" placeholder="Write your comments here..."
+                                                          ng-model="newReview.ReviewComment" required></textarea>
+                                                <span><i class="fa-regular fa-comment-dots"></i></span>
+                                            </div>
+                                            <span ng-show="reviewForm.submitted && reviewForm.reviewComment.$error.required"
+                                                  style="color: red; font-size: 0.8em;">Comment is required.</span>
+                                        </div>
+
+
+                                        <div class="profile__btn">
+                                            <button type="submit" class="tp-btn tp-btn-discover"
+                                                    ng-disabled="reviewSubmitInProgress">
+                                                {{ reviewSubmitInProgress ? 'Submitting...' : 'Submit Review' }}
+                                            </button>
+                                        </div>
+
+
+                                        <div ng-if="reviewFormMessage" class="alert alert-success mt-20">
+                                            {{
+                                            reviewFormMessage
+                                            }}
+                                        </div>
+                                        <div ng-if="reviewFormError" class="alert alert-danger mt-20">
+                                            {{
+                                            reviewFormError
+                                            }}
+                                        </div>
+
+                                    </form>
+                                    <hr class="mt-40 mb-40">
+                                </div>
+
+
+
+
+                                <div class="tp-product-review-list">
+
+                                    <div class="row">
+                                        <div class="col-md-4 mb-4"
+                                             ng-repeat="review in reviewList | orderBy:'-ReviewDate'">
+                                            <div class="tp-product-review-item pb-3  rounded shadow-sm h-100">
+                                                <div class="tp-product-review-avater d-flex align-items-center mb-3">
+                                                    <div class="tp-product-review-avater-thumb me-3">
+                                                        <img ng-src="https://t4.ftcdn.net/jpg/05/11/55/91/360_F_511559113_UTxNAE1EP40z1qZ8hIzGNrB0LwqwjruK.jpg"
+                                                             alt="" class="rounded-circle"
+                                                             style="width: 40px; height: 40px; object-fit: cover;">
+                                                    </div>
+
+
+                                                    <div class="tp-product-review-avater-info">
+                                                        <h5 class="tp-product-review-avater-name mb-0  text-dark">
+                                                            {{ review.UserName || 'Anonymous' }}
+                                                        </h5>
+                                                        <span class="tp-product-review-avater-meta text-muted"
+                                                              style="font-size: 0.875rem;">
+                                                            {{ review.ReviewDate | date:'mediumDate' }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="tp-product-review-rating-wrapper d-flex align-items-center mb-2">
+                                                    <div class="tp-product-review-rating review-rating-stars">
+                                                        <span ng-repeat="star in getStarsArray(review.Rating) track by $index">
+                                                            <i class="me-1" ng-class="{
+                                                     'fas fa-star text-warning': star === 1,
+                                                     'fas fa-star-half-alt text-warning': star === 0.5,
+                                                     'far fa-star text-muted': star === 0
+                                                 }"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <h6 class="tp-product-review-title text-danger"
+                                                    ng-if="review.ReviewTitle">
+                                                    {{review.ReviewTitle}}
+                                                </h6>
+
+                                                <p class="tp-product-review-content text-muted mb-2"
+                                                   style="font-size: 0.95rem;">
+                                                    {{ review.ReviewComment }}
+                                                </p>
+
+
+                                                <div class="admin-reply-section mt-3 p-3 bg-light rounded"
+                                                     ng-if="review.AdminReply">
+                                                    <div class="d-flex mb-2 align-items-center">
+                                                        <i class="fas fa-store text-danger me-2"
+                                                           style="font-size: 1.2em;"></i>
+                                                        <strong class="text-danger">Store Reply</strong>
+                                                    </div>
+                                                    <p class="mb-1 text-dark" style="font-size: 0.925rem;">
+                                                        {{ review.AdminReply }}
+                                                    </p>
+                                                    <small class="text-muted">{{ review.AdminReplyDate }}</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="text-center pt-20 text-muted"
+                                         ng-if="!reviewList || reviewList.length === 0">
+                                        <p>There are no reviews yet. Be the first to review this product!</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <!-- Product Review Section End -->
+        </section>
+
+        <!-- tetsing -->
+        <!-- Recommend for You start -->
+
+        <section class="tp-shop-area pt-40 pb-40 grey-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12">
+                        <div class="tp-shop-main-wrapper">
+                            <div class="tp-shop-top mb-25">
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <div class="tp-section-title-wrapper-2 text-left mb-10">
+                                            <div class="title-bg">
+                                                <h3 class="tp-section-title-2 Products-Similar ">Recommended for You
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="tp-shop-items-wrapper tp-shop-item-primary">
+                                <!-- Swiper Container -->
+                                <div class="swiper similar-products-swiper">
+                                    <!-- Additional required wrapper -->
+                                    <div class="swiper-wrapper">
+                                        <!-- Slides -->
+                                        <div class="swiper-slide"
+                                            ng-repeat="product in SmilarProductDetailsListByCategorySubCat | limitTo:20">
+                                            <div class="tp-product-item-2 mb-20 border-1 d-flex flex-column h-100">
+                                                <!-- Product Image -->
+                                                <div class="tp-product-thumb-2 p-relative z-index-1 fix w-img"
+                                                    style="height: 250px; width: 100%; overflow: hidden;">
+                                                    <a href="#">
+                                                        <img ng-src="https://brulon-api.designaccentindia.com/Content/Images/{{product.ProductLargimage || 'no-image.png'}}"
+                                                            class="img-product-similar w-100 h-100 object-fit-contain"
+                                                            alt="{{product.ProductName}}">
+                                                        <div ng-if="!product.ProductStockCount || product.ProductStockCount == 0"
+                                                            class="out-of-stock">Out of Stock</div>
+                                                    </a>
+                                                </div>
+
+                                                <!-- Product Content -->
+                                                <div class="tp-product-content-2 pt-15 text-left p-3">
+                                                    <h3 class="tp-product-title-2 mb-2">
+                                                        <a href="#">
+                                                            {{ product.ProductName | limitTo: 20 }}
+                                                        </a>
+                                                    </h3>
+                                                    <div class="tp-product-price-wrapper-2 mb-3" ng-if="product.Price">
+                                                        <span class="tp-product-price-2 new-price">
+                                                            <i class="fa-regular fa-inr"></i> {{
+                                                            product.Price |
+                                                            number:2
+                                                            }}
+                                                        </span>
+                                                    </div>
+                                                    <a href="#" class="tp-btn tp-btn-view"
+                                                        ng-click="viewProductDetails(product.CategoryID, product.SubCategoryID, product.ProductID, product.ProductType)">
+                                                        View Details
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add navigation buttons -->
+                                    <div class="swiper-button-prev"></div>
+                                    <div class="swiper-button-next"></div>
+
+                                    <!-- Add pagination if needed -->
+                                    <!-- <div class="swiper-pagination"></div> -->
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommend for You end -->
+        <!-- Get in Touch  start -->
+
+        <!-- <section class="newsletter-section">
+            <div class="container">
+                <div class="row justify-content-start">
+                    <div class="col-md-12">
+                        <div class="newsletter-content">
+                            <h2 class="more-touch">Want more tips, let's stay in touch</h2>
+                            <div class="newsletter-form">
+                                <input type="email" class="form-control newsletter-input"
+                                       placeholder="Enter Email Address">
+                                <button class="newsletter-btn">Sign Me Up</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Get in Touch  end -->
+
+    </main>
+
+
+    <!-- footer area start -->
+
+    <footer>
+        <div class="tp-footer-area tp-footer-style-2" data-bg-color="footer-bg-white">
+            <div class="tp-footer-top pt-20 pb-20">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12">
+                            <div class="tp-footer-widget mb-0">
+                                <div class="tp-footer-widget-content">
+                                    <div class="tp-footer-logo">
+                                        <a href="index.html">
+                                            <img src="assets/images/brulon-logo.png" alt="logo">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-xl-7 col-lg-7 col-md-7 col-sm-12">
+                            <div class="tp-footer-widget mb-20">
+                                <!-- <h4 class="tp-footer-widget-title">My Account</h4> -->
+                                <div class="tp-footer-widget-content">
+                                    <a href="#">Payment Policy</a>
+                                    <a href="#">Cancellation & Return Policy</a>
+                                    <a href="#">Privacy Policy</a>
+                                    <a href="#">Terms & Conditions</a>
+                                    <!-- <ul>
+                                       <li><a href="#">Payment Policy</a></li>
+                                       </ul> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12">
+                            <div class="tp-footer-widget mb-20">
+                                <div class="tp-footer-widget-content">
+                                    <!-- <p class="tp-footer-desc">We are a team of designers and developers that create high quality WordPress</p>  -->
+                                    <div class="tp-footer-social">
+                                        <p class="tp-footer-desc">Contact</p>
+                                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                        <!-- <a href="#"><i class="fa-brands fa-twitter"></i></a> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="tp-footer-bottom">
+                <div class="container">
+                    <div class="tp-footer-bottom-wrapper">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 d-none d-lg-block">
+                                &nbsp;
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="tp-footer-copyright">
+                                    <p>
+                                        © <span id="getCurrentYear"></span> <strong>Brulon International</strong>. All
+                                        Rights
+                                        Reserved.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="tp-footer-payment text-md-end">
+                                    <p>
+                                        Designed and Developed by
+                                        <a href="https://designaccent.in/" target="_blank">Design Accent</a>
+                                        <!-- <img src="assets/images/eporium-logo.jpg" alt="Emporium Logo"> -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- footer area end -->
+    <!-----Request for Quote start-->
+
+
+    <div class="modal fade tp-product-modal tp-product-modal-styleDarkRed" id="RequestForQuote" tabindex="-1"
+        aria-labelledby="RequestForQuote" aria-hidden="true" ng-init="loadCustomerDetails()">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="tp-product-modal-content d-lg-flex align-items-start">
+                    <button type="button" class="tp-product-modal-close-btn" data-bs-dismiss="modal">
+                        <i class="fa-regular fa-xmark"></i>
+                    </button>
+
+                    <div class="profile__info-content">
+                        <form>
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="tp-section-title-wrapper-2 text-center mb-10">
+                                        <h3 class="tp-section-title-8">Request For Quote</h3>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-6 col-md-6">
+                                    <div class="profile__input-box">
+                                        <div class="profile__input">
+                                            <input type="text" ng-model="quote.Name" class="form-control"
+                                                placeholder="Your Name">
+                                            <span><i class="fa-regular fa-user"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-6 col-md-6">
+                                    <div class="profile__input-box">
+                                        <div class="profile__input">
+                                            <input type="email" ng-model="quote.Email" class="form-control"
+                                                placeholder="Your Email">
+                                            <span><i class="fa-regular fa-envelope"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-6 col-md-6">
+                                    <div class="profile__input-box">
+                                        <div class="profile__input">
+                                            <input type="text" ng-model="quote.Phone" class="form-control"
+                                                placeholder="Phone Number">
+                                            <span><i class="fa-regular fa-phone"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-6 col-md-6">
+                                    <div class="profile__input-box">
+                                        <div class="profile__input">
+                                            <input type="text" placeholder="Enter your location"
+                                                ng-model="quote.Location">
+                                            <span><i class="fa-regular fa-location"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-12">
+                                    <div class="profile__input-box">
+                                        <div class="profile__input">
+                                            <textarea placeholder="Enter your message"
+                                                ng-model="quote.Message"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-12 text-center">
+                                    <div class="profile__btn">
+                                        <button type="button" class="tp-btn tp-btn-discover" ng-click="submitQuote()">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-----Request for Quote end-->
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <script src="assets/js/magnific-popup.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+
+    <script src="assets/js/header.js"></script>
+    <!---Mega menu end-->
+    <script src="assets/share-btn/script.js"></script>
+    <link rel="stylesheet" href="assets/share-btn/style.css">
+    <script>
+        document.getElementById("getCurrentYear").innerHTML = new Date().getFullYear();
+    </script>
+
+    <script>
+        const select = document.getElementById("numberDropdown");
+        for (let i = 1; i <= 50; i++) {
+            const option = document.createElement("option");
+            option.value = i;
+            option.text = i;
+            select.appendChild(option);
+        }
+    </script>
+
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+            new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+
+    <script>
+        // Attach behavior (works for any .qty on the page)
+        document.addEventListener('click', function (e) {
+            const minus = e.target.closest('[data-qty-minus]');
+            const plus = e.target.closest('[data-qty-plus]');
+            if (!minus && !plus) return;
+
+            const wrap = e.target.closest('[data-qty]');
+            const input = wrap.querySelector('.qty__input');
+            if (!input || wrap.classList.contains('is-disabled')) return;
+
+            const step = Number(input.step) || 1;
+            const min = input.min === '' ? -Infinity : Number(input.min);
+            const max = input.max === '' ? Infinity : Number(input.max);
+            const val = Number(input.value) || 0;
+
+            const next = plus ? val + step : val - step;
+            input.value = Math.min(Math.max(next, min), max);
+
+            // Emit a change event so listeners can react
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+
+    </script>
+
+
+
+
+
+</body>
+
+
+</html>

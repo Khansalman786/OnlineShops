@@ -1,0 +1,503 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group</title>
+    <meta name="description"
+        content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <!-- CSS here -->
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
+      <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+      <link rel="stylesheet" href="assets/css/slick.css">
+      <link rel="stylesheet" href="assets/css/magnific-popup.css">
+      <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+      <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+      <link rel="stylesheet" href="assets/css/spacing.css">
+      
+
+      <link rel="stylesheet" href="assets/css/customize.css"> -->
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/style-about.css">
+
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <link rel="stylesheet" href="assets/css/static-page.css">
+    <!--<script src="Scripts/angular.js"></script>-->
+    <script src="Scripts/angular.min.js"></script>
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/indexController.js"></script>
+    <!-- Controllers (Controllers should be loaded last) -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .policy-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .policy-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+            border: none;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .policy-card .card-header {
+            background: white;
+            border-bottom: 2px solid rgba(78, 115, 223, 0.2);
+            font-weight: 700;
+            padding: 1.2rem 1.5rem;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .policy-icon {
+            background: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .policy-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .policy-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .policy-list li:last-child {
+            border-bottom: none;
+        }
+
+        .policy-list li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .contact-box {
+            /* background: linear-gradient(to right, #4e73df, #6f42c1); */
+            border-radius: 10px;
+            color: rgb(39, 36, 36);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .timeline {
+            border-left: 2px dashed var(--primary-color);
+            position: relative;
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- pre loader area end -->
+
+    <!-- header area start -->
+
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+
+
+    <!-- header area end -->
+    <!-- breadcrumb -->
+    <!-- breadcrumb area start -->
+
+
+
+    <section class="breadcrumb__area2 include-bg pt-75 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content p-relative z-index-1 text-center">
+                        <h3 class="breadcrumb__title">Cancellation & Return Policy</h3>
+                        <!-- <div class="breadcrumb__list">
+                            <span><a href="index.html">Home</a></span>
+                            <span>Downloads</span>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb area end -->
+    <!-- breadcrumb end -->
+    <!-- 
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"> <i class="far fa-home"></i><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </section> -->
+
+
+    <!-- history area start -->
+
+    <section class="productImageContainer pt-30 pb-30">
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9 mx-auto">
+                    <!-- <div class="alert alert-info border-0 shadow-sm">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-info-circle fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="alert-heading">Please Read Carefully</h5>
+                                This policy was last updated on September 23, 2023
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="policy-card card mb-4">
+                        <div class="card-header d-flex align-items-center">
+                            <!-- <div class="policy-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div> -->
+                            <h3 class="mb-0">Cancellation Policy</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text.</p>
+
+                            <ul class="policy-list">
+                                <li><i class="fas fa-check-circle text-danger"></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.
+                                </li>
+                                <li><i class="fas fa-check-circle text-danger"></i>Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                                <li><i class="fas fa-check-circle text-danger"></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                                <li><i class="fas fa-check-circle text-danger"></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                            </ul>
+
+                            <div class="mt-4">
+                                <h5>How to Cancel</h5>
+                                <p>Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy text Dummy
+                                    text Dummy text Dummy text Dummy text Dummy text.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="policy-card card mb-4">
+                        <div class="card-header d-flex align-items-center">
+                            <!-- <div class="policy-icon">
+                                <i class="fas fa-undo-alt"></i>
+                            </div> -->
+                            <h3 class="mb-0">Return Policy</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Dummy text Dummy text Dummy text
+                                Dummy text Dummy text Dummy text.</p>
+
+                            <h5 class="mt-4">Eligibility Conditions</h5>
+                            <ul class="policy-list">
+                                <li><i class="fas fa-check-circle text-danger"></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                                <li><i class="fas fa-check-circle text-danger "></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                                <li><i class="fas fa-check-circle text-danger"></i>Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                                <li><i class="fas fa-check-circle text-danger"></i> Dummy text Dummy text Dummy text
+                                    Dummy text Dummy text Dummy text.</li>
+                            </ul>
+
+                            <!-- <h5 class="mt-4">Return Process</h5>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <h6>Step 1: Request Return</h6>
+                                    <p>Submit a return request through your account or contact our support within 30
+                                        days of delivery.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <h6>Step 2: Get Approval</h6>
+                                    <p>We will review your request and send a return authorization email within 24-48
+                                        hours.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <h6>Step 3: Ship Item Back</h6>
+                                    <p>Pack the item securely and ship it to the address provided in the return
+                                        authorization.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <h6>Step 4: Receive Refund</h6>
+                                    <p>Once we receive and inspect the item, we will process your refund within 5-7
+                                        business days.</p>
+                                </div>
+                            </div> -->
+
+                            <!-- <div class="mt-4">
+                                <h5>Refund Methods</h5>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-primary">Original Payment Method</span>
+                                    <span class="badge bg-success">Store Credit</span>
+                                    <span class="badge bg-info">Bank Transfer</span>
+                                </div>
+                                <p class="mt-2">Refunds will be processed to the original payment method by default
+                                    unless otherwise requested.</p>
+                            </div> -->
+                        </div>
+                    </div>
+
+
+                    <!-- <div class="policy-card card mb-4">
+                        <div class="card-header d-flex align-items-center">
+                            <div class="policy-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3 class="mb-0">Non-Returnable Items</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>The following items cannot be returned or exchanged:</p>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <ul class="policy-list">
+                                        <li><i class="fas fa-times-circle text-danger"></i> Gift cards</li>
+                                        <li><i class="fas fa-times-circle text-danger"></i> Downloadable software</li>
+                                        <li><i class="fas fa-times-circle text-danger"></i> Personal care products</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="policy-list">
+                                        <li><i class="fas fa-times-circle text-danger"></i> Customized products</li>
+                                        <li><i class="fas fa-times-circle text-danger"></i> Intimate apparel</li>
+                                        <li><i class="fas fa-times-circle text-danger"></i> Perishable goods</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- <div class="contact-box text-center">
+                        <h4 class="fw-bold">Need Help With Returns or Cancellations?</h4>
+                        <p>Our customer support team is here to help you</p>
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <i class="fas fa-envelope fa-2x mb-2"></i>
+                                <h5>Email Us</h5>
+                                <p> contact@brulon.in</p>
+                            </div>
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <i class="fas fa-phone fa-2x mb-2"></i>
+                                <h5>Call Us</h5>
+                                <p> +978768567567 </p>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-comments fa-2x mb-2"></i>
+                                <h5>Live Chat</h5>
+                                <p>Available 24/7</p>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- history area end -->
+
+
+
+    <!-- footer area start -->
+
+    <div id="footer-top"></div>
+
+    <!-- footer area end -->
+
+
+
+    <!-- JS here -->
+
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <script src="assets/js/magnific-popup.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleButton = document.querySelector('.tp-checkout-login-form-reveal-btn');
+            const formContainer = document.getElementById('tpReturnCustomerLoginForm');
+
+            formContainer.style.opacity = "0";
+            formContainer.style.display = "none";
+            formContainer.style.transition = "opacity 0.4s ease-in-out";
+
+            toggleButton.addEventListener("click", function () {
+                if (formContainer.style.display === "none") {
+                    formContainer.style.display = "block";
+                    setTimeout(() => {
+                        formContainer.style.opacity = "1";
+                    }, 10);
+                } else {
+                    formContainer.style.opacity = "0";
+                    setTimeout(() => {
+                        formContainer.style.display = "none";
+                    }, 400);
+                }
+            });
+        });
+
+    </script>
+    <!---Mega menu end-->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const couponRevealBtn = document.querySelector(".tp-checkout-coupon-form-reveal-btn");
+            const couponForm = document.getElementById("tpCheckoutCouponForm");
+            const couponInput = couponForm.querySelector("input");
+            const couponSubmitBtn = couponForm.querySelector("button");
+
+            // Initially hide the coupon form
+            couponForm.style.display = "none";
+
+            // Toggle coupon form visibility on button click
+            couponRevealBtn.addEventListener("click", function () {
+                if (couponForm.style.display === "none") {
+                    couponForm.style.display = "block";
+                } else {
+                    couponForm.style.display = "none";
+                }
+            });
+
+            // Handle coupon form submission
+            couponForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const couponCode = couponInput.value.trim();
+
+                if (couponCode === "") {
+                    alert("Please enter a coupon code.");
+                } else {
+                    alert(`Coupon code "${couponCode}" applied successfully!`);
+                    couponInput.value = ""; // Clear input after applying
+                }
+            });
+        });
+
+    </script>
+</body>
+
+
+</html>

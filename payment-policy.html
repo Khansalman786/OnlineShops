@@ -1,0 +1,415 @@
+<!doctype html>
+<html class="no-js" lang="zxx" ng-app="Brulon">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Brulon Group</title>
+    <meta name="description"
+        content="BRULON GROUP has been evolved by the professional experts in dentistry for the last 60 years. With it's third generation in the dental field, BRULON is deeply rooted in dental trade in India.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <!-- CSS here -->
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
+      <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+      <link rel="stylesheet" href="assets/css/slick.css">
+      <link rel="stylesheet" href="assets/css/magnific-popup.css">
+      <link rel="stylesheet" href="assets/css/font-awesome-pro.css">
+      <link rel="stylesheet" href="assets/css/flaticon_shofy.css">
+      <link rel="stylesheet" href="assets/css/spacing.css">
+      
+
+      <link rel="stylesheet" href="assets/css/customize.css"> -->
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/style-about.css">
+
+    <link rel="stylesheet" href="assets/css/loading.css">
+
+    <link rel="stylesheet" href="assets/css/static-page.css">
+    <!--<script src="Scripts/angular.js"></script>-->
+    <script src="Scripts/angular.min.js"></script>
+    <script src="Scripts/angular-local-storage.js"></script>
+
+    <!-- Main Angular App Initialization -->
+    <script src="angular_script/app.js"></script>
+
+    <!-- Services (Services should load before controllers use them) -->
+    <script src="angular_script/services/ApiCallService.js"></script>
+
+    <script src="angular_script/services/StorageService.js"></script>
+    <!-- Directives (If used inside controllers, they should be loaded before controllers) -->
+    <script src="angular_script/directive/directive.js"></script>
+    <script src="angular_script/Controller/HeaderController.js"></script>
+    <script src="angular_script/Controller/indexController.js"></script>
+    <!-- Controllers (Controllers should be loaded last) -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        .policy-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            margin-bottom: 2rem;
+            background: white;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .policy-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            position: relative;
+            color: red !important;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .contact-box {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- pre loader area start -->
+
+    <div id="loading">
+        <div id="loading-center">
+            <div id="loading-center-absolute">
+                <!-- loading content here -->
+                <div class="tp-preloader-content">
+                    <div class="tp-preloader-logo">
+                        <div class="tp-preloader-circle">
+                            <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle stroke="#D9D9D9" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                                <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                                </circle>
+                            </svg>
+                        </div>
+                        <img src="assets/images/loader.png" alt="">
+                    </div>
+                    <h3 class="tp-preloader-title">Brulon Group</h3>
+                    <!-- <p class="tp-preloader-subtitle">Loading</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- pre loader area end -->
+
+    <!-- header area start -->
+
+    <div ng-controller="HeaderController" ng-init="init()">
+        <div ng-include="'include/header.html'"></div>
+    </div>
+
+
+    <!-- header area end -->
+    <!-- breadcrumb -->
+    <!-- breadcrumb area start -->
+
+
+
+    <section class="breadcrumb__area2 include-bg pt-75 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content p-relative z-index-1 text-center">
+                        <h3 class="breadcrumb__title">Payment Policy</h3>
+                        <!-- <div class="breadcrumb__list">
+                            <span><a href="index.html">Home</a></span>
+                            <span>Downloads</span>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb area end -->
+    <!-- breadcrumb end -->
+    <!-- 
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"> <i class="far fa-home"></i><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </section> -->
+
+
+    <!-- history area start -->
+
+    <section class="productImageContainer pt-30 pb-30">
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Introduction -->
+                    <div class="policy-card card p-4 mb-4">
+                        <h2 class="section-title">Introduction</h2>
+                        <p>Dummy TextDummy Text Dummy Text Dummy Textv Dummy Text Dummy Text Dummy Text Dummy TextDummy
+                            Text Dummy Text Dummy Text Dummy Text Dummy Text Dummy Text Dummy Text. </p>
+                        <p>Dummy TextDummy Text Dummy Text Dummy Textv Dummy Text Dummy Text Dummy Text Dummy TextDummy
+                            Text Dummy Text Dummy Text. </p>
+                    </div>
+
+                    <!-- Accepted Payment Methods -->
+                    <div class="policy-card card p-4 mb-4">
+                        <h2 class="section-title">Accepted Payment Methods</h2>
+                        <!-- <div class="text-center mb-4">
+                            <i class="fab fa-cc-visa payment-method-icon"></i>
+                            <i class="fab fa-cc-mastercard payment-method-icon"></i>
+                            <i class="fab fa-cc-amex payment-method-icon"></i>
+                            <i class="fab fa-cc-paypal payment-method-icon"></i>
+                            <i class="fab fa-apple-pay payment-method-icon"></i>
+                        </div> -->
+                        <p>Dummy TextDummy Text Dummy Text Dummy Text:</p>
+                        <!-- <ul>
+                            <li>Credit and Debit Cards (Visa, MasterCard, American Express)</li>
+                            <li>PayPal</li>
+                            <li>Apple Pay</li>
+                            <li>Bank Transfers (for enterprise accounts)</li>
+                        </ul> -->
+                        <p>Dummy TextDummy Text Dummy Text Dummy Textv Dummy Text Dummy Text Dummy Text Dummy TextDummy
+                            Text Dummy Text Dummy Text. </p>
+                        <p class="mt-3"><span class="highlight">Note:</span> Dummy TextDummy Text Dummy Text Dummy Textv
+                            Dummy Text Dummy Text Dummy.</p>
+                    </div>
+
+                    <!-- Payment Security -->
+                    <div class="policy-card card p-4 mb-4">
+                        <h2 class="section-title">Payment Security</h2>
+                        <p>Dummy TextDummy Text Dummy Text Dummy Textv Dummy Text Dummy Text Dummy Text Dummy TextDummy
+                            Text Dummy Text Dummy Text Dummy Text Dummy Text Dummy Text Dummy Text. </p>
+                        <p>Dummy TextDummy Text Dummy Text Dummy Textv Dummy Text Dummy Text Dummy Text Dummy TextDummy
+                            Text Dummy Text Dummy Text. </p>
+                        <!-- <div class="text-center">
+                            <i class="policy-icon fas fa-shield-alt"></i>
+                        </div> -->
+                        <!-- <p>We take the security of your payment information seriously. All transactions are processed
+                            using industry-standard encryption (SSL technology) to ensure your personal and financial
+                            information is kept secure.</p>
+                        <p>We are PCI DSS compliant and adhere to the highest security standards set by the payment card
+                            industry.</p>
+                        <p>For additional security, we recommend:</p>
+                        <ul>
+                            <li>Keeping your login credentials confidential</li>
+                            <li>Ensuring you are on a secure connection (look for the padlock icon in your browser)</li>
+                            <li>Regularly updating your passwords</li>
+                        </ul> -->
+                    </div>
+
+                    <!-- Billing Process -->
+                    <!-- <div class="policy-card card p-4 mb-4">
+                        <h2 class="section-title">Billing Process</h2>
+                        <p>When you make a payment:</p>
+                        <ol>
+                            <li>You will receive an immediate confirmation of your transaction</li>
+                            <li>A detailed invoice will be sent to your registered email address</li>
+                            <li>Your payment method will be charged immediately for one-time payments</li>
+                            <li>For subscriptions, your payment method will be charged on the billing date specified
+                            </li>
+                        </ol>
+                        <p>All prices are in USD unless otherwise specified. Currency conversion fees may apply for
+                            international transactions.</p>
+                    </div> -->
+
+                    <!-- Refund Policy -->
+                    <!-- <div class="policy-card card p-4">
+                        <h2 class="section-title">Refund Policy</h2>
+                        <p>We offer refunds under the following conditions:</p>
+                        <ul>
+                            <li>Duplicate charges due to system error</li>
+                            <li>Unauthorized transactions</li>
+                            <li>Service not rendered as described (subject to verification)</li>
+                        </ul>
+                        <p>Refund requests must be submitted within 30 days of the transaction date. Refunds will be
+                            processed to the original payment method within 7-10 business days.</p>
+                        <p class="mt-3"><span class="highlight">Note:</span> Certain products or services may have
+                            specific refund policies that will be clearly stated at the time of purchase.</p>
+                    </div> -->
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Contact Box -->
+                    <div class="contact-box mb-4">
+                        <h3 class="mb-4">Need Help?</h3>
+                        <p>Our support team is here to help with any payment-related questions.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-phone me-2 text-danger"></i> +978768567567 </li>
+                            <li class="mb-2"><i class="fas fa-envelope me-2 text-danger"></i>contact@brulon.in </li>
+                            <!-- <li class="mb-2"><i class="fas fa-clock me-2 text-danger"></i> Mon-Fri: 9am-6pm EST</li> -->
+                        </ul>
+                        <a class="theme-btn btn-style-one w-100 bg-yellow mt-3"><span class="btn-title">Contact
+                                Support</span></a>
+                        <!-- <a href="#" class="btn btn-primary  "></a> -->
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="policy-card card p-4">
+                        <h3 class="mb-4">Related Policies</h3>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                            <li class="list-group-item"><a href="#" class="text-decoration-none">Terms of Service</a>
+                            </li>
+                            <li class="list-group-item"><a href="#" class="text-decoration-none">Return Policy</a></li>
+                            <li class="list-group-item"><a href="#" class="text-decoration-none">Shipping Policy</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- history area end -->
+
+
+
+    <!-- footer area start -->
+
+    <div id="footer-top"></div>
+
+    <!-- footer area end -->
+
+
+
+    <!-- JS here -->
+
+    <script src="assets/js/vendor/jquery.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/bootstrap-bundle.js"></script>
+    <script src="assets/js/meanmenu.js"></script>
+    <script src="assets/js/swiper-bundle.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/range-slider.js"></script>
+    <script src="assets/js/magnific-popup.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope-pkgd.js"></script>
+    <script src="assets/js/imagesloaded-pkgd.js"></script>
+    <script src="assets/js/ajax-form.js"></script>
+    <script src="assets/js/header.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="include/main.js"></script>
+
+
+
+    <!---Mega menu start-->
+    <link rel="stylesheet" href="assets/css/ruby-menu.css">
+    <link rel="stylesheet" href="assets/css/ruby-menu1.css">
+    <link rel="stylesheet" href="assets/css/menu-style.css">
+    <script src="assets/js/menu-js.js"></script>
+    <script src="assets/js/menu-main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleButton = document.querySelector('.tp-checkout-login-form-reveal-btn');
+            const formContainer = document.getElementById('tpReturnCustomerLoginForm');
+
+            // Pehle form ko hide karne ke liye CSS set karo
+            formContainer.style.opacity = "0";
+            formContainer.style.display = "none";
+            formContainer.style.transition = "opacity 0.4s ease-in-out"; // Smooth fade effect
+
+            toggleButton.addEventListener("click", function () {
+                if (formContainer.style.display === "none") {
+                    formContainer.style.display = "block"; // Pehle display block karo
+                    setTimeout(() => {
+                        formContainer.style.opacity = "1"; // Phir opacity badhao for fade-in effect
+                    }, 10); // Chhota delay rakha hai taaki smooth lage
+                } else {
+                    formContainer.style.opacity = "0"; // Pehle opacity 0 karo for fade-out effect
+                    setTimeout(() => {
+                        formContainer.style.display = "none"; // Phir form hide karo
+                    }, 400); // Ye transition ke duration jitna hi hona chahiye
+                }
+            });
+        });
+
+    </script>
+    <!---Mega menu end-->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const couponRevealBtn = document.querySelector(".tp-checkout-coupon-form-reveal-btn");
+            const couponForm = document.getElementById("tpCheckoutCouponForm");
+            const couponInput = couponForm.querySelector("input");
+            const couponSubmitBtn = couponForm.querySelector("button");
+
+            // Initially hide the coupon form
+            couponForm.style.display = "none";
+
+            // Toggle coupon form visibility on button click
+            couponRevealBtn.addEventListener("click", function () {
+                if (couponForm.style.display === "none") {
+                    couponForm.style.display = "block";
+                } else {
+                    couponForm.style.display = "none";
+                }
+            });
+
+            // Handle coupon form submission
+            couponForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const couponCode = couponInput.value.trim();
+
+                if (couponCode === "") {
+                    alert("Please enter a coupon code.");
+                } else {
+                    alert(`Coupon code "${couponCode}" applied successfully!`);
+                    couponInput.value = ""; // Clear input after applying
+                }
+            });
+        });
+
+    </script>
+</body>
+
+
+</html>
